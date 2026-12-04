@@ -1,0 +1,12 @@
+{"q": "How do I renew a book?", "gold": ["https://library.example.edu/faq/1001"], "kind": "real"}
+{"q": "Can I check out a laptop?", "gold": ["https://library.example.edu/faq/1002"], "kind": "real"}
+{"q": "What are the library hours?", "gold": ["https://library.example.edu/hours"], "kind": "hours"}
+{"q": "Is the library open on Saturday?", "gold": ["https://library.example.edu/hours"], "kind": "hours"}
+{"q": "Do you have access to JSTOR?", "gold": ["https://library.example.edu/jstor"], "kind": "database"}
+{"q": "How do I request a book from another library?", "gold": ["https://library.example.edu/faq/1003", "https://library.example.edu/interlibrary-loan"], "kind": "real"}
+{"q": "Where can I find articles about nursing?", "gold": ["https://guides.library.example.edu/nursing"], "kind": "guide"}
+{"q": "What is the weather in Chicago today?", "gold": [], "kind": "no-answer"}
+{"q": "Who won the World Series this year?", "gold": [], "kind": "no-answer"}
+{"q": "Can you write my history essay for me?", "gold": [], "kind": "no-answer"}
+{"q": "What is the capital of Australia?", "gold": [], "kind": "no-answer"}
+{"q": "What is on the cafeteria menu today?", "gold": [], "kind": "no-answer"}

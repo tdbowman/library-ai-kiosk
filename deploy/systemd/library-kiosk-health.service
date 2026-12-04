@@ -1,0 +1,8 @@
+# Linux: one health check (health-check.sh). Replace APP_DIR and KIOSK_USER.
+[Unit]
+Description=Library AI kiosk health check (one run)
+
+[Service]
+Type=oneshot
+User=KIOSK_USER
+ExecStart=/bin/bash APP_DIR/health-check.sh

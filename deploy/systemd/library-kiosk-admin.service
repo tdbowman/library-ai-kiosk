@@ -1,0 +1,16 @@
+# Linux: the admin dashboard (gunicorn on port 5000). Replace APP_DIR and KIOSK_USER;
+# install like library-kiosk.service. Put it behind HTTPS (nginx or the --certfile /
+# --keyfile options used in run-admin.sh) before using it over the network.
+[Unit]
+Description=Library AI kiosk admin dashboard
+After=network-online.target postgresql.service
+
+[Service]
+User=KIOSK_USER
+WorkingDirectory=APP_DIR/admin_dashboard
+ExecStart=APP_DIR/venv/bin/gunicorn --bind 0.0.0.0:5000 --workers 2 --timeout 60 app:app
+Restart=always
+RestartSec=10
+
+[Install]
+WantedBy=multi-user.target

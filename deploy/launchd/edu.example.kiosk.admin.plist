@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN"
+  "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+    <!-- Admin dashboard (run-admin.sh: gunicorn, HTTPS, port 5000), restarted if it stops.
+         Replace APP_DIR, then copy to ~/Library/LaunchAgents/ and `launchctl load` it. -->
+    <key>Label</key>
+    <string>edu.example.kiosk.admin</string>
+    <key>ProgramArguments</key>
+    <array>
+        <string>/bin/bash</string>
+        <string>APP_DIR/run-admin.sh</string>
+    </array>
+    <key>WorkingDirectory</key>
+    <string>APP_DIR</string>
+    <key>RunAtLoad</key>
+    <true/>
+    <key>KeepAlive</key>
+    <true/>
+    <key>StandardOutPath</key>
+    <string>APP_DIR/logs/admin-out.log</string>
+    <key>StandardErrorPath</key>
+    <string>APP_DIR/logs/admin-err.log</string>
+</dict>
+</plist>

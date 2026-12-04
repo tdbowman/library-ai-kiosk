@@ -1,0 +1,5 @@
+# Desktop kiosk: one extra package on top of the main requirements.txt.
+# From the repository root, with its virtual environment active:
+#   pip install -r desktop/requirements.txt
+#   python desktop/main.py
+PyQt6>=6.6.0

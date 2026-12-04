@@ -1,0 +1,18 @@
+# Linux: run the kiosk at boot and restart it if it stops.
+# Replace APP_DIR and KIOSK_USER, then:
+#   sudo cp deploy/systemd/library-kiosk.service /etc/systemd/system/
+#   sudo systemctl daemon-reload && sudo systemctl enable --now library-kiosk
+[Unit]
+Description=Library AI kiosk (Streamlit)
+After=network-online.target ollama.service postgresql.service
+Wants=network-online.target
+
+[Service]
+User=KIOSK_USER
+WorkingDirectory=APP_DIR
+ExecStart=APP_DIR/venv/bin/streamlit run app.py --server.port 8501 --server.headless true
+Restart=always
+RestartSec=30
+
+[Install]
+WantedBy=multi-user.target

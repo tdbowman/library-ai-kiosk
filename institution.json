@@ -1,0 +1,29 @@
+{
+  "_about": "Everything specific to one library. This copy is Dominican University's, as a worked example: replace every value with your own (see docs/ADAPTING.md). To keep several, set INSTITUTION_CONFIG=/path/to/other.json in .env.",
+
+  "library_name": "Rebecca Crown Library",
+  "institution_name": "Dominican University",
+  "kiosk_title": "DU Rebecca Crown Library Kiosk",
+  "kiosk_intro": "Ask questions about the Rebecca Crown Library's guides and resources. The AI system will search through the available information and provide relevant answers with source citations.",
+  "logo": "crownLogos/small_logo.jpeg",
+
+  "website": {
+    "home_url": "https://research.dom.edu/home",
+    "guides_host": "research.dom.edu",
+    "faq_host": "dom.libanswers.com",
+    "calendar_host": "dom.libcal.com",
+    "hours_url": "https://dom.libcal.com/hours",
+    "databases_url": "https://research.dom.edu/az/databases",
+    "database_count": "200+",
+    "example_source_url": "https://dom.libanswers.com/faq/404066"
+  },
+
+  "crawler_user_agent": "DU-RebeccaCrownLibrary-Kiosk-SiteMapper/1.0 (+https://research.dom.edu)",
+
+  "no_info_answer": {
+    "en": "I don't have that information in the library resources. A librarian can help: use the 24/7 chat on the library website, call 708-524-6875, text 708-315-6403, or email reference@dom.edu.\n\nSource: https://research.dom.edu/studenttutorial/welcome",
+    "es": "No tengo esa información en los recursos de la biblioteca. Un bibliotecario te puede ayudar: usa el chat 24/7 en el sitio web de la biblioteca, llama al 708-524-6875, envía un mensaje de texto al 708-315-6403 o escribe a reference@dom.edu.\n\nFuente: https://research.dom.edu/studenttutorial/welcome"
+  },
+
+  "library_docs_dir": "library_docs"
+}

@@ -1,0 +1,294 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="1240" viewBox="0 0 1600 1240"
+     font-family="Helvetica Neue, Helvetica, Arial, sans-serif">
+  <!-- Rebecca Crown Library AI Kiosk: architecture diagram (Nov 2026).
+       Source for diagrams/how-the-kiosk-works.png; edit here, then re-render at 2x:
+         venv/bin/python -c "from playwright.sync_api import sync_playwright as p; b=p().start().chromium.launch(); pg=b.new_page(viewport={'width':1600,'height':1240}, device_scale_factor=2); pg.goto('file://'+__import__('os').path.abspath('diagrams/how-the-kiosk-works.svg')); pg.screenshot(path='diagrams/how-the-kiosk-works.png'); b.close()"
+  -->
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#4a5565"/>
+    </marker>
+    <marker id="arrowG" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#2f7d55"/>
+    </marker>
+    <style>
+      .title { font-size: 30px; font-weight: 700; fill: #1c2633; }
+      .subtitle { font-size: 16px; fill: #5b6574; }
+      .band { font-size: 19px; font-weight: 700; }
+      .h { font-size: 15px; font-weight: 700; fill: #1c2633; }
+      .t { font-size: 13px; fill: #364152; }
+      .s { font-size: 12px; fill: #5b6574; }
+      .mono { font-family: Menlo, Monaco, monospace; font-size: 11.5px; fill: #5b6574; }
+      .step { font-size: 12px; font-weight: 700; fill: #ffffff; }
+      .lbl { font-size: 12px; fill: #4a5565; font-style: italic; }
+      .flow { stroke: #4a5565; stroke-width: 1.8; fill: none; }
+      .flowG { stroke: #2f7d55; stroke-width: 1.8; fill: none; }
+      .dash { stroke: #8a94a3; stroke-width: 1.3; fill: none; stroke-dasharray: 4 4; }
+    </style>
+  </defs>
+
+  <rect width="1600" height="1240" fill="#f6f7f9"/>
+
+  <!-- Title -->
+  <text x="40" y="52" class="title">Rebecca Crown Library AI Kiosk — how it works</text>
+  <text x="40" y="80" class="subtitle">Everything runs locally on one Mac Mini (Apple M4, 32 GB) · no cloud services · November 2026</text>
+
+  <!-- ===================================================== 1. Answering a question -->
+  <rect x="20" y="100" width="1560" height="520" rx="14" fill="#ffffff" stroke="#d5dbe3"/>
+  <rect x="20" y="100" width="8" height="520" rx="4" fill="#2f6db5"/>
+  <text x="44" y="132" class="band" fill="#2f6db5">1 · Answering a question</text>
+  <text x="300" y="132" class="s">≈ 3.5 s to the first words, ≈ 5 s to a finished answer</text>
+
+  <!-- Visitor -->
+  <rect x="44" y="152" width="210" height="96" rx="10" fill="#eef4fb" stroke="#2f6db5"/>
+  <text x="60" y="178" class="h">Visitor</text>
+  <text x="60" y="198" class="t">Touchscreen kiosk or any</text>
+  <text x="60" y="215" class="t">browser on campus types</text>
+  <text x="60" y="232" class="t">a question</text>
+
+  <!-- Address -->
+  <rect x="296" y="152" width="330" height="96" rx="10" fill="#eef4fb" stroke="#2f6db5"/>
+  <text x="312" y="178" class="h">Address  https://kiosk.library.example.edu</text>
+  <text x="312" y="198" class="t">http (80) → nginx redirects to https</text>
+  <text x="312" y="215" class="t">https (443) → nginx proxies to port 8501</text>
+  <text x="312" y="232" class="s">certificate: certs/ (mkcert)</text>
+
+  <!-- app.py -->
+  <rect x="668" y="152" width="300" height="96" rx="10" fill="#eef4fb" stroke="#2f6db5"/>
+  <text x="684" y="178" class="h">Web kiosk  app.py</text>
+  <text x="684" y="198" class="t">Streamlit page: shows the answer</text>
+  <text x="684" y="215" class="t">as it is written, plus View Sources</text>
+  <text x="684" y="232" class="s">(desktop kiosk main.py uses the same engine)</text>
+
+  <!-- Analytics -->
+  <rect x="1300" y="152" width="256" height="96" rx="10" fill="#f3f4f6" stroke="#8a94a3"/>
+  <text x="1316" y="178" class="h">Usage analytics</text>
+  <text x="1316" y="198" class="t">PostgreSQL library_stats:</text>
+  <text x="1316" y="215" class="t">every question and answer</text>
+  <text x="1316" y="232" class="s">admin dashboard on port 5000</text>
+
+  <path d="M254,200 H290" class="flow" marker-end="url(#arrow)"/>
+  <path d="M626,200 H662" class="flow" marker-end="url(#arrow)"/>
+  <path d="M968,200 H1294" class="flow" marker-end="url(#arrow)"/>
+  <text x="1080" y="192" class="lbl">logs each Q&amp;A</text>
+
+  <!-- Pipeline container -->
+  <rect x="44" y="276" width="1512" height="208" rx="12" fill="#f8fafd" stroke="#9db8dc" stroke-dasharray="6 4"/>
+  <text x="60" y="301" class="h" style="fill:#2f6db5">Answer engine  llamaindex_rag.py</text>
+  <text x="330" y="301" class="s">every setting lives in .env · measured with eval/eval_rag.py</text>
+  <path d="M818,248 V276" class="flow" marker-end="url(#arrow)"/>
+  <text x="826" y="268" class="lbl">question</text>
+
+  <!-- Steps -->
+  <g>
+    <rect x="64" y="318" width="270" height="146" rx="10" fill="#ffffff" stroke="#2f6db5"/>
+    <rect x="64" y="318" width="270" height="26" rx="10" fill="#2f6db5"/>
+    <rect x="64" y="332" width="270" height="12" fill="#2f6db5"/>
+    <text x="78" y="336" class="step">1  REPHRASE</text>
+    <text x="78" y="366" class="t">Gemma writes 2 extra</text>
+    <text x="78" y="384" class="t">phrasings of the question,</text>
+    <text x="78" y="402" class="t">so all 3 are searched</text>
+    <text x="78" y="448" class="s">tested: worth ≈ 5–10 points</text>
+  </g>
+  <g>
+    <rect x="364" y="318" width="270" height="146" rx="10" fill="#ffffff" stroke="#2f6db5"/>
+    <rect x="364" y="318" width="270" height="26" rx="10" fill="#2f6db5"/>
+    <rect x="364" y="332" width="270" height="12" fill="#2f6db5"/>
+    <text x="378" y="336" class="step">2  HYBRID SEARCH</text>
+    <text x="378" y="366" class="t">Meaning (EmbeddingGemma</text>
+    <text x="378" y="384" class="t">vectors) + keywords (BM25),</text>
+    <text x="378" y="402" class="t">merged by rank → 15 candidates</text>
+    <text x="378" y="448" class="s">duplicates removed</text>
+  </g>
+  <g>
+    <rect x="664" y="318" width="270" height="146" rx="10" fill="#ffffff" stroke="#2f6db5"/>
+    <rect x="664" y="318" width="270" height="26" rx="10" fill="#2f6db5"/>
+    <rect x="664" y="332" width="270" height="12" fill="#2f6db5"/>
+    <text x="678" y="336" class="step">3  RERANK</text>
+    <text x="678" y="366" class="t">mxbai-rerank scores each one;</text>
+    <text x="678" y="384" class="t">keep the best 3 scoring ≥ 0.3</text>
+    <text x="678" y="408" class="t" font-weight="700">None left → "ask a librarian"</text>
+    <text x="678" y="426" class="t">reply with chat / phone / text</text>
+    <text x="678" y="448" class="s">named databases always kept</text>
+  </g>
+  <g>
+    <rect x="964" y="318" width="270" height="146" rx="10" fill="#ffffff" stroke="#2f6db5"/>
+    <rect x="964" y="318" width="270" height="26" rx="10" fill="#2f6db5"/>
+    <rect x="964" y="332" width="270" height="12" fill="#2f6db5"/>
+    <text x="978" y="336" class="step">4  ROUTE</text>
+    <text x="978" y="366" class="t">Hours question → add the</text>
+    <text x="978" y="384" class="t">hours page; "which databases"</text>
+    <text x="978" y="402" class="t">→ add the A–Z overview</text>
+    <text x="978" y="448" class="s">today's date + time go in the prompt</text>
+  </g>
+  <g>
+    <rect x="1264" y="318" width="272" height="146" rx="10" fill="#ffffff" stroke="#2f6db5"/>
+    <rect x="1264" y="318" width="272" height="26" rx="10" fill="#2f6db5"/>
+    <rect x="1264" y="332" width="272" height="12" fill="#2f6db5"/>
+    <text x="1278" y="336" class="step">5  ANSWER</text>
+    <text x="1278" y="366" class="t">Gemma 4 E4B (thinking off)</text>
+    <text x="1278" y="384" class="t">writes a short answer from</text>
+    <text x="1278" y="402" class="t">only that text, one source line</text>
+    <text x="1278" y="448" class="s">streamed back to the page</text>
+  </g>
+  <path d="M334,391 H358" class="flow" marker-end="url(#arrow)"/>
+  <path d="M634,391 H658" class="flow" marker-end="url(#arrow)"/>
+  <path d="M934,391 H958" class="flow" marker-end="url(#arrow)"/>
+  <path d="M1234,391 H1258" class="flow" marker-end="url(#arrow)"/>
+  <!-- answer back up to app.py -->
+  <path d="M1400,318 V292 Q1400,264 1372,264 H990 Q968,264 968,242" class="flow" marker-end="url(#arrow)"/>
+  <text x="1150" y="258" class="lbl">answer + sources</text>
+
+  <!-- Resources -->
+  <rect x="64" y="512" width="570" height="84" rx="10" fill="#f3f4f6" stroke="#8a94a3"/>
+  <text x="80" y="537" class="h">Ollama (local AI models, never unloaded)</text>
+  <text x="618" y="537" class="s" text-anchor="end">steps 1, 2, 5</text>
+  <text x="80" y="557" class="t">gemma4:e4b-it-q4_K_M — rephrasing (1) and answers (5)</text>
+  <text x="80" y="575" class="t">embeddinggemma — turns text into search vectors (2)</text>
+  <text x="80" y="591" class="mono">labels: "task: search result | query:" / "title: none | text:"</text>
+
+  <rect x="664" y="512" width="270" height="84" rx="10" fill="#f3f4f6" stroke="#8a94a3"/>
+  <text x="680" y="537" class="h">Reranker on the GPU</text>
+  <text x="918" y="537" class="s" text-anchor="end">step 3</text>
+  <text x="680" y="557" class="t">mxbai-rerank-base-v1</text>
+  <text x="680" y="575" class="t">via PyTorch (Apple "mps")</text>
+  <text x="680" y="591" class="s">Ollama can't run rerankers</text>
+
+  <rect x="964" y="512" width="572" height="84" rx="10" fill="#eaf5ee" stroke="#2f7d55"/>
+  <text x="980" y="537" class="h">Search index  lancedb_v2/egemma</text>
+  <text x="1520" y="537" class="s" text-anchor="end">steps 2, 4</text>
+  <text x="980" y="557" class="t">4,145 chunks from 800 pages + library_docs/ · each ≈ 280 tokens,</text>
+  <text x="980" y="575" class="t">starting "Page &gt; Section" · keyword (BM25) copy kept in memory</text>
+  <text x="980" y="591" class="s">built by section 2 below; rollback copies in backups/</text>
+
+
+
+  <!-- ===================================================== 2. Keeping the knowledge current -->
+  <rect x="20" y="640" width="1560" height="370" rx="14" fill="#ffffff" stroke="#d5dbe3"/>
+  <rect x="20" y="640" width="8" height="370" rx="4" fill="#2f7d55"/>
+  <text x="44" y="672" class="band" fill="#2f7d55">2 · Keeping the knowledge current</text>
+  <text x="400" y="672" class="s">all website requests honour the library's robots.txt: one page per 10 seconds per site</text>
+
+  <!-- Sources -->
+  <rect x="44" y="692" width="250" height="200" rx="10" fill="#eaf5ee" stroke="#2f7d55"/>
+  <text x="60" y="718" class="h">Library website</text>
+  <text x="60" y="740" class="t">• research guides (101)</text>
+  <text x="74" y="756" class="mono">research.dom.edu</text>
+  <text x="60" y="776" class="t">• FAQs (74)  </text>
+  <text x="74" y="792" class="mono">dom.libanswers.com</text>
+  <text x="60" y="812" class="t">• hours  </text>
+  <text x="74" y="828" class="mono">dom.libcal.com/hours</text>
+  <text x="60" y="848" class="t">• A–Z database list (209)</text>
+  <text x="60" y="874" class="h" style="font-size:13px">+ library_docs/</text>
+  <text x="170" y="874" class="s">hand-written guides</text>
+
+  <!-- Full refresh pipeline -->
+  <g>
+    <rect x="336" y="692" width="230" height="110" rx="10" fill="#ffffff" stroke="#2f7d55"/>
+    <text x="352" y="718" class="h">Map the site</text>
+    <text x="352" y="736" class="mono">map_library_site.py</text>
+    <text x="352" y="758" class="t">every page's URL, title,</text>
+    <text x="352" y="775" class="t">tags, content focus</text>
+    <text x="352" y="793" class="s">→ site_map/ · ≈ 30 min</text>
+  </g>
+  <g>
+    <rect x="606" y="692" width="230" height="110" rx="10" fill="#ffffff" stroke="#2f7d55"/>
+    <text x="622" y="718" class="h">Fetch the pages</text>
+    <text x="622" y="736" class="mono">crawl_to_cache.py</text>
+    <text x="622" y="758" class="t">each page's own sections,</text>
+    <text x="622" y="775" class="t">FAQ Q&amp;A, hours table</text>
+    <text x="622" y="793" class="s">→ site_cache/ · ≈ 2.5 h</text>
+  </g>
+  <g>
+    <rect x="876" y="692" width="230" height="110" rx="10" fill="#ffffff" stroke="#2f7d55"/>
+    <text x="892" y="718" class="h">Build the index</text>
+    <text x="892" y="736" class="mono">build_index.py</text>
+    <text x="892" y="758" class="t">≈ 280-token chunks,</text>
+    <text x="892" y="775" class="t">embedded, new folder</text>
+    <text x="892" y="793" class="s">≈ 5 min · never touches live</text>
+  </g>
+  <g>
+    <rect x="1146" y="692" width="190" height="110" rx="10" fill="#ffffff" stroke="#2f7d55"/>
+    <text x="1162" y="718" class="h">Test it</text>
+    <text x="1162" y="736" class="mono">eval/eval_rag.py</text>
+    <text x="1162" y="758" class="t">68-question test set:</text>
+    <text x="1162" y="775" class="t">right page? off-topic</text>
+    <text x="1162" y="793" class="t">refused?</text>
+  </g>
+  <g>
+    <rect x="1376" y="692" width="180" height="110" rx="10" fill="#2f7d55" stroke="#2f7d55"/>
+    <text x="1392" y="718" class="h" style="fill:#ffffff">Go live</text>
+    <text x="1392" y="740" class="t" style="fill:#ffffff">swap folders,</text>
+    <text x="1392" y="757" class="t" style="fill:#ffffff">restart the kiosk</text>
+    <text x="1392" y="779" class="s" style="fill:#d6eedf">only if it tests at</text>
+    <text x="1392" y="795" class="s" style="fill:#d6eedf">least as well</text>
+  </g>
+  <path d="M294,747 H330" class="flowG" marker-end="url(#arrowG)"/>
+  <path d="M566,747 H600" class="flowG" marker-end="url(#arrowG)"/>
+  <path d="M836,747 H870" class="flowG" marker-end="url(#arrowG)"/>
+  <path d="M1106,747 H1140" class="flowG" marker-end="url(#arrowG)"/>
+  <path d="M1336,747 H1370" class="flowG" marker-end="url(#arrowG)"/>
+  <!-- go live -> search index (section 1) -->
+  <path d="M1466,692 V620" class="flowG" stroke-dasharray="6 4"/>
+  <path d="M1466,620 V600" class="flowG" marker-end="url(#arrowG)"/>
+  <text x="1474" y="652" class="lbl" style="fill:#2f7d55">becomes the</text>
+  <text x="1474" y="667" class="lbl" style="fill:#2f7d55">live index</text>
+
+  <!-- Nightly -->
+  <rect x="336" y="828" width="1220" height="160" rx="12" fill="#f2f9f4" stroke="#2f7d55" stroke-dasharray="6 4"/>
+  <text x="356" y="856" class="h" style="fill:#2f7d55">Every night at 02:30 — nightly_refresh.py does the same, but only for what changed</text>
+  <text x="356" y="882" class="t">• Research guides whose sitemap "last modified" date is newer than our copy, plus new guides (their menus re-read, so added/removed pages are caught)</text>
+  <text x="356" y="902" class="t">• FAQs added or removed from the FAQ sitemap, plus the 15 longest-unchecked FAQs and 20 longest-unchecked guide pages (rotation)</text>
+  <text x="356" y="922" class="t">• Always: the hours page and the A–Z database list</text>
+  <text x="356" y="946" class="t">If anything changed: rebuild → test → go live. If the new index tests worse, the kiosk keeps the current one and an alert goes to the phone.</text>
+  <text x="356" y="970" class="s">Typical night: 15–30 min. Log: logs/nightly-refresh.log · state: logs/nightly_state.json · scheduled nightly at 02:30 (launchd or systemd)</text>
+  <path d="M168,892 V940 Q168,960 188,960 H330" class="flowG" marker-end="url(#arrowG)"/>
+
+  <!-- ===================================================== 3. Always-on services -->
+  <rect x="20" y="1030" width="1560" height="190" rx="14" fill="#ffffff" stroke="#d5dbe3"/>
+  <rect x="20" y="1030" width="8" height="190" rx="4" fill="#b7791f"/>
+  <text x="44" y="1062" class="band" fill="#b7791f">3 · Always-on services and monitoring</text>
+  <text x="440" y="1062" class="s">started automatically at boot; the Mac never sleeps and restarts itself after a power cut</text>
+
+  <g>
+    <rect x="44" y="1080" width="290" height="118" rx="10" fill="#fdf6ea" stroke="#b7791f"/>
+    <text x="60" y="1106" class="h">Kiosk app</text>
+    <text x="60" y="1126" class="mono">com.streamlit.app (launchd)</text>
+    <text x="60" y="1148" class="t">restarted automatically if it</text>
+    <text x="60" y="1165" class="t">stops; run-daemon.sh starts it</text>
+    <text x="60" y="1185" class="s">logs/daemon.log</text>
+  </g>
+  <g>
+    <rect x="356" y="1080" width="290" height="118" rx="10" fill="#fdf6ea" stroke="#b7791f"/>
+    <text x="372" y="1106" class="h">Ollama · PostgreSQL · nginx</text>
+    <text x="372" y="1126" class="mono">brew services</text>
+    <text x="372" y="1148" class="t">AI models, analytics database,</text>
+    <text x="372" y="1165" class="t">http → https redirect</text>
+    <text x="372" y="1185" class="s">nginx serves ports 80 + 443 (no root needed)</text>
+  </g>
+  <g>
+    <rect x="668" y="1080" width="290" height="118" rx="10" fill="#fdf6ea" stroke="#b7791f"/>
+    <text x="684" y="1106" class="h">Health check, every 5 min</text>
+    <text x="684" y="1126" class="mono">health-check.sh</text>
+    <text x="684" y="1148" class="t">page loads? search model and</text>
+    <text x="684" y="1165" class="t">Gemma actually answer?</text>
+    <text x="684" y="1185" class="s">logs/health.log</text>
+  </g>
+  <g>
+    <rect x="980" y="1080" width="250" height="118" rx="10" fill="#fdf6ea" stroke="#b7791f"/>
+    <text x="996" y="1106" class="h">Phone alerts</text>
+    <text x="996" y="1126" class="mono">ntfy.sh · your private topic</text>
+    <text x="996" y="1148" class="t">kiosk down / recovered;</text>
+    <text x="996" y="1165" class="t">nightly update not applied</text>
+    <text x="996" y="1185" class="s">+ text message via Gmail (send_sms_alert.py)</text>
+  </g>
+  <g>
+    <rect x="1252" y="1080" width="304" height="118" rx="10" fill="#f3f4f6" stroke="#8a94a3"/>
+    <text x="1268" y="1106" class="h">Where to read more</text>
+    <text x="1268" y="1128" class="t">docs/ARCHITECTURE.md, docs/OPERATIONS.md</text>
+    <text x="1268" y="1146" class="t">docstrings in each script</text>
+    <text x="1268" y="1164" class="t">rollback: the previous index is kept</text>
+    <text x="1268" y="1185" class="s">in backups/ (newest 3)</text>
+  </g>
+  <path d="M958,1139 H974" class="flow" marker-end="url(#arrow)"/>
+</svg>

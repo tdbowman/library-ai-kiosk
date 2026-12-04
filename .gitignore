@@ -1,0 +1,66 @@
+# Allowlist: ignore everything, then list what belongs in the repository.
+# Anything new (a secrets file, logs, an index, a backup) stays out of Git until
+# someone adds it here on purpose. Run `git status --ignored` to see what is held back.
+/*
+!/.gitignore
+!/.env.example
+!/institution.json
+!/README.md
+!/LICENSE
+!/requirements.txt
+
+# Kiosk and answering engine
+!/app.py
+!/llamaindex_rag.py
+!/db_utils.py
+!/politeness.py
+!/institution.py
+
+# Building and refreshing the knowledge base
+!/map_library_site.py
+!/crawl_to_cache.py
+!/build_index.py
+!/nightly_refresh.py
+
+# Running it as a service
+!/start-app.sh
+!/run-daemon.sh
+!/setup-daemon.sh
+!/run-admin.sh
+!/health-check.sh
+!/refresh-hours.sh
+!/send_sms_alert.py
+
+# Folders (contents filtered below)
+!/docs/
+!/library_docs/
+!/deploy/
+!/diagrams/
+!/eval/
+!/admin_dashboard/
+!/desktop/
+
+# Admin dashboard: no Docker files (the dashboard runs from the main virtual environment)
+/admin_dashboard/Dockerfile
+/admin_dashboard/requirements.txt
+
+# Test tools only: each library writes its own questions; results quote site content
+/eval/*
+!/eval/eval_rag.py
+!/eval/show.py
+!/eval/make_eval_set.py
+!/eval/eval_set.example.jsonl
+
+# Never, anywhere in the tree
+.env
+.env.*
+!/.env.example
+*.pem
+*.key
+*.csr
+*.crt
+__pycache__/
+*.pyc
+.DS_Store
+*.log
+*.ctl

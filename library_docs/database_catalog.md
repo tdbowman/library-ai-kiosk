@@ -1,0 +1,213 @@
+# Rebecca Crown Library — Database Catalog
+
+Rebecca Crown Library at Dominican University provides students access to 204 licensed databases.
+The complete A-Z list is at: https://research.dom.edu/az/databases
+
+You can also ask a librarian for help choosing the right database for your research.
+
+## All Available Databases
+
+- AAS Historical Periodicals Collection: https://research.dom.edu/aas
+- Academic Complete (ProQuest E-Books): https://research.dom.edu/pqaccom
+- Academic Search Complete: https://research.dom.edu/asc
+- Academic Video Online: https://research.dom.edu/avon
+- AccessMedicine: https://research.dom.edu/accessmed
+- AccessPharmacy: https://research.dom.edu/accesspharm
+- Acland's Video Atlas: https://research.dom.edu/ava
+- African American Experience: https://research.dom.edu/aae
+- African American Studies Center: https://research.dom.edu/aasc
+- Ageline: https://research.dom.edu/ageline
+- Agricola: https://research.dom.edu/agricola
+- Alexander Street Press Video Collections: https://research.dom.edu/aspvc
+- AMA Manual of Style Online: https://research.dom.edu/ama
+- American Chemical Society Journals (ACS Publications): https://research.dom.edu/acsj
+- American History in Video: https://research.dom.edu/ahv
+- Anchor Yale Bible Commentaries: https://research.dom.edu/aybcomm
+- Anchor Yale Bible Dictionary: https://research.dom.edu/aybdict
+- Annual Reviews Journals Browse: https://research.dom.edu/arjb
+- ArchiveFinder: https://research.dom.edu/archivef
+- Arte Público Hispanic Historical Collection: https://research.dom.edu/artepublico
+- ARTFL: https://research.dom.edu/artfl
+- ArticleFirst: https://research.dom.edu/articlef
+- arXiv: https://research.dom.edu/arxiv
+- ATLA Religion Database with ATLASerials: https://research.dom.edu/atlard
+- Benezit Dictionary of Artists: https://research.dom.edu/bdoa
+- Berg Fashion Library: https://research.dom.edu/bfl
+- Bible Odyssey: https://research.dom.edu/bibleodyssey
+- Biography Reference Bank: https://research.dom.edu/brb
+- Biological Abstracts: https://research.dom.edu/ba
+- BioMed Central: https://research.dom.edu/diomedc
+- BIR Entertainment: https://research.dom.edu/bire
+- Black Studies in Video: https://research.dom.edu/bsv
+- Black Thought & Culture: https://research.dom.edu/btc
+- Book Index with Reviews: https://research.dom.edu/biwr
+- Book Review Index Online Plus: https://research.dom.edu/briop
+- Britannica Online: https://research.dom.edu/bo
+- Business Insights: Global: https://research.dom.edu/big
+- Business Source Elite: https://research.dom.edu/bsc
+- CARLI Digital Collections: https://research.dom.edu/cdc
+- Catholic News Archive: https://thecatholicnewsarchive.org/
+- Checkpoint: https://research.dom.edu/checkp
+- Chicago Manual of Style Online: https://research.dom.edu/cms
+- Chicago Tribune: https://research.dom.edu/ctr
+- Child Development & Adolescent Studies: https://research.dom.edu/cdaas
+- Children's Core Collection (Children's Catalog): https://research.dom.edu/ccc
+- Children's Literature Comprehensive Database: https://research.dom.edu/clcd
+- Choice Reviews Online: https://research.dom.edu/cro
+- Chronicle of Higher Education: https://research.dom.edu/cohe
+- CINAHL Complete: https://research.dom.edu/cinahlc
+- ClasePeriodica: https://research.dom.edu/cp
+- Cochrane Collection Plus: https://research.dom.edu/ccp
+- Cogprints: https://research.dom.edu/cogp
+- Communication & Mass Media Complete: https://research.dom.edu/cammc
+- Consumer Health Complete: https://research.dom.edu/chc
+- Counseling and Social Work Video Collection: https://research.dom.edu/cswvc
+- Counseling and Therapy in Video: https://research.dom.edu/ctv
+- CQ Researcher: https://research.dom.edu/cqr
+- Credo Reference: https://research.dom.edu/cr
+- Current Affairs in Video: https://research.dom.edu/cav
+- Dictionary of Literary Biography: https://research.dom.edu/dlb
+- Directory of Open Access Journals: https://research.dom.edu/doaj
+- Dissertations & Theses Global: https://research.dom.edu/dat
+- Docuseek: https://research.dom.edu/docuseek
+- Dominican University's Digital Collections: https://research.dom.edu/dudc
+- DSM Premium (Psychiatry Online): https://research.dom.edu/dsmp
+- DynaMed: https://research.dom.edu/dyna
+- E-LIS: E-prints in Library and Information Science: https://research.dom.edu/eplis
+- EAL (Evidence Analyis Library): https://research.dom.edu/eal
+- Ebook Central: https://research.dom.edu/ebc
+- eBook Collection (EBSCOhost): https://research.dom.edu/ebce
+- EBSCOhost Databases: https://research.dom.edu/ehd
+- ECO: https://research.dom.edu/eco
+- EconPapers: https://research.dom.edu/econp
+- Education in Video: https://research.dom.edu/eiv
+- Emerald CASE: https://research.dom.edu/case
+- Emerald Insight: https://research.dom.edu/em
+- Encyclopedia Britannica: https://research.dom.edu/eb
+- Encyclopedia of Social Work: https://research.dom.edu/esw
+- ERIC: https://research.dom.edu/eric
+- Essay & General Literature Index: https://research.dom.edu/egli
+- Ethnographic Video Online: https://research.dom.edu/evo
+- European Views of the Americas: 1493 to 1750: https://research.dom.edu/hev
+- Explora Primary Schools: https://research.dom.edu/ehk5
+- Fashion Studies Online: https://research.dom.edu/fso
+- Fiction Core Collection: https://research.dom.edu/fcc
+- Film Platform Collection: https://research.dom.edu/filmplatform
+- Filmakers Library Online: https://research.dom.edu/flo
+- Financial Accounting Standards Board (FASB): https://research.dom.edu/fasb
+- FirstSearch Databases: https://research.dom.edu/fsd
+- Funk &  Wagnall's Encyclopedia: https://research.dom.edu/fwe
+- Gale Academic OneFile: https://research.dom.edu/one
+- Gale Databases: https://research.dom.edu/allgale
+- Gale OneFile: Health and Medicine: https://research.dom.edu/healthmed
+- Gale OneFile: Informe Académico: https://research.dom.edu/informe
+- Gale OneFile: LegalTrac: https://research.dom.edu/legaltrac
+- Gale OneFile: News: https://research.dom.edu/news
+- Gale OneFile: Nursing and Allied Health: https://research.dom.edu/nursinghealth
+- Gale Virtual Reference Library: https://research.dom.edu/gvrl
+- Global Newsstream: https://research.dom.edu/global
+- Google Scholar: https://research.dom.edu/gs
+- GPO Monthly Catalog: https://research.dom.edu/gmc
+- Grant Advisor Plus: https://research.dom.edu/gap
+- Graphic Novels Core Collection: https://research.dom.edu/gncc
+- GreenFile: https://research.dom.edu/greenf
+- Grove Art Online: https://research.dom.edu/gao
+- Handbook of Latin American Studies (HLAS): https://research.dom.edu/hlas
+- Harper's Weekly: 1857-1912: https://research.dom.edu/hw
+- Health & Society in Video: https://research.dom.edu/hsv
+- Health and Psychosocial Instruments (HaPI): https://research.dom.edu/hapi
+- Health Source: Consumer Edition: https://research.dom.edu/hsce
+- Health Source: Nursing/Academic Edition: https://research.dom.edu/hsnae
+- History Reference Center: https://research.dom.edu/histref
+- HistoryMakers: https://research.dom.edu/hm
+- Homeland Security Digital Library: https://research.dom.edu/hsdl
+- ICPSR: https://research.dom.edu/icpsr
+- Internet Archive: https://research.dom.edu/ia
+- JSTOR: https://research.dom.edu/jstor
+- Kanopy Videostreaming: https://research.dom.edu/kvs
+- Key Business Ratios: https://research.dom.edu/kbr
+- Key Business Ratios Archive Collection: https://research.dom.edu/kbrac
+- Latino American Experience: https://research.dom.edu/lae
+- LGBTQ+ Source: https://research.dom.edu/lgbtl
+- Library & Information Science Source: https://research.dom.edu/liss
+- Library of Catholic Thought: https://research.dom.edu/catholicthought
+- LinkedIn Learning with Lynda.com: https://research.dom.edu/linkedin
+- Literary Marketplace (LMP): https://research.dom.edu/lmp
+- Literary Sources: https://research.dom.edu/ls
+- Literature Criticism Online: https://research.dom.edu/lco
+- Literature Resource Center: https://research.dom.edu/lrc
+- MagillOnLiteraturePlus: https://research.dom.edu/molp
+- MAS Complete: https://research.dom.edu/mas
+- MathSciNet: https://research.dom.edu/msn
+- Medical Letter: https://research.dom.edu/ml
+- MEDLINE Ultimate: https://research.dom.edu/medline
+- Mental Measurements Yearbook with Tests in Print: https://research.dom.edu/mmytp
+- Mergent Archives: https://research.dom.edu/mwr
+- Mergent Intellect: https://research.dom.edu/mergentintellect
+- Micromedex: https://research.dom.edu/micromedex
+- Middle and Junior High Core Collection: https://research.dom.edu/mjhcc
+- Military & Government Collection: https://research.dom.edu/mgc
+- MLA Directory of Periodicals: https://research.dom.edu/mladp
+- MLA Handbook (Spanish): https://research.dom.edu/mlaspanish
+- MLA Handbook Plus: https://research.dom.edu/mlaplus
+- MLA International Bibliography: https://research.dom.edu/mlaib
+- Mometrix Test Preparation eLibrary: https://research.dom.edu/az/mometrix-test-preparation-elibrary
+- Morningstar Investment Research Center: https://research.dom.edu/mirc
+- New York Public Library Digital Collection: https://research.dom.edu/nypldc
+- New York Times: https://research.dom.edu/nyt
+- Newspaper Source: https://research.dom.edu/ns
+- Nonfiction Core Collection: https://research.dom.edu/plcc
+- NoveList Plus: https://research.dom.edu/nlp
+- Nursing & Allied Health Premium: https://research.dom.edu/nah
+- Nursing Reference Center Plus: https://research.dom.edu/nrefc
+- Nutrition Care Manual: https://research.dom.edu/ncm
+- Opposing Viewpoints: https://research.dom.edu/ovp
+- Ovid Nursing Edge: https://research.dom.edu/ovid
+- Oxford Academic: https://research.dom.edu/oxac
+- Oxford Art Online: https://research.dom.edu/oao
+- Oxford English Dictionary: https://research.dom.edu/oed
+- Oxford Reference Online: Premium: https://research.dom.edu/orop
+- PapersFirst: https://research.dom.edu/pf
+- PBS Video Collection: https://research.dom.edu/pbs
+- Pediatric Nutrition Care Manual: https://research.dom.edu/pcm
+- Philosopher's Index: https://research.dom.edu/pi
+- Primary Search: https://research.dom.edu/ps
+- Proceedings: https://research.dom.edu/proceedings
+- Professional Development Collection: https://research.dom.edu/pdc
+- ProQuest Databases: https://research.dom.edu/pqd
+- ProQuest One Academic: https://research.dom.edu/pq1a
+- PsycArticles: https://research.dom.edu/psyca
+- Psychotherapy.net: https://research.dom.edu/psycn
+- PsycInfo: https://research.dom.edu/psyci
+- PsycTests: https://research.dom.edu/psyct
+- PTSDpubs: https://research.dom.edu/pilots
+- PubMed: https://research.dom.edu/pubmed
+- Regional Business News: https://research.dom.edu/busd
+- Research Complete (Gale): https://link.gale.com/apps/GRCS?u=rive58327
+- SAGE Journals Online: https://research.dom.edu/sagej
+- Sanborn Maps of Illinois, 1867-1970: https://research.dom.edu/smoi
+- Saskia Art Images: https://research.dom.edu/sai
+- ScienceDirect Journals: https://research.dom.edu/sdj
+- SciFinder Scholar: https://research.dom.edu/scifinder
+- Sears List of Subject Headings: https://research.dom.edu/slsh
+- Senior High Core Collection: https://research.dom.edu/shcc
+- Social Science Premium Collection: https://research.dom.edu/pqss
+- Social Science Research Network (SSRN): https://research.dom.edu/ssrn
+- SocINDEX with Full Text: https://research.dom.edu/socindex
+- Something about the Author: https://research.dom.edu/sata
+- Sports Nutrition Care Manual: https://research.dom.edu/sncm
+- Statista: https://research.dom.edu/statista
+- Statistical Abstract of the U.S.: https://research.dom.edu/saus
+- Swank: https://research.dom.edu/swank
+- Symptom Media: https://research.dom.edu/symptommedia
+- UlrichsWeb: https://research.dom.edu/ulrichsw
+- UNdata: https://research.dom.edu/undata
+- University Press Ebooks: https://research.dom.edu/up
+- UptoDate: https://research.dom.edu/uptodate
+- Value Line Investment Survey: https://research.dom.edu/vlis
+- Wall Street Journal: https://research.dom.edu/wsj
+- WGSN: https://research.dom.edu/wgsn
+- WindowsWear: https://research.dom.edu/windows
+- Women & Social Movements in the United States: https://research.dom.edu/wsmus
+- Women's Wear Daily: https://research.dom.edu/wwd
+- WorldCat: https://research.dom.edu/worldcat

@@ -1,0 +1,42 @@
+# Python packages for the library AI kiosk (Python 3.13).
+# Versions are the ones the reference installation runs and was tested with
+# (Dec 2026); newer versions usually work, but test with eval/eval_rag.py after upgrading.
+#
+#   python3.13 -m venv venv && source venv/bin/activate
+#   pip install -r requirements.txt
+#   playwright install chromium        # browser used to read the library website
+
+# Kiosk web page
+streamlit==1.54.0
+python-dotenv==1.2.1
+
+# Answering engine: LlamaIndex with local Ollama models and a LanceDB index
+llama-index-core==0.14.15
+llama-index-llms-ollama==0.9.1
+llama-index-embeddings-ollama==0.8.6
+llama-index-vector-stores-lancedb==0.4.4
+llama-index-retrievers-bm25==0.6.5
+lancedb==0.29.2
+pyarrow==23.0.0
+pandas==2.3.3
+numpy
+ollama
+
+# Reranker (runs on the Mac's GPU via PyTorch "mps", an NVIDIA GPU via CUDA, or the CPU)
+sentence-transformers==5.2.2
+torch==2.10.0
+
+# Reading the library website
+playwright==1.58.0
+httpx==0.28.1
+beautifulsoup4==4.14.3
+
+# Analytics database (PostgreSQL): the kiosk uses psycopg 3, the admin dashboard psycopg2
+psycopg[binary]==3.3.2
+psycopg2-binary==2.9.13
+
+# Admin dashboard
+flask==3.1.2
+gunicorn==25.1.0
+
+# Optional desktop app: see desktop/requirements.txt (PyQt6)

@@ -1,0 +1,355 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Research Analytics — Admin Dashboard</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <style>
+        body { background-color: #f5f5f5; }
+        .card { margin-bottom: 20px; box-shadow: 0 0 8px rgba(0,0,0,0.08); }
+        .stat-card { text-align: center; padding: 1rem; }
+        .stat-num { font-size: 2rem; font-weight: 700; color: #0d6efd; }
+        .stat-label { font-size: 0.85rem; color: #6c757d; text-transform: uppercase; letter-spacing: .05em; }
+        .qa-card { border-left: 4px solid #0d6efd; margin-bottom: 16px; }
+        .qa-card.failed { border-left-color: #dc3545; }
+        .answer-text { background: #f8f9fa; border-radius: 4px; padding: 10px 14px;
+                       font-size: 0.9rem; white-space: pre-wrap; max-height: 160px;
+                       overflow-y: auto; }
+        .tag-pill { display: inline-block; background: #e7f1ff; color: #0d6efd;
+                    border-radius: 12px; padding: 2px 10px; font-size: 0.78rem;
+                    margin: 2px 2px 2px 0; }
+        .source-link { font-size: 0.82rem; color: #198754; }
+        .section-title { font-size: 1.1rem; font-weight: 600; margin-bottom: 12px;
+                         padding-bottom: 6px; border-bottom: 2px solid #dee2e6; }
+        .export-bar { background: #fff3cd; border: 1px solid #ffc107; border-radius: 8px;
+                      padding: 14px 20px; margin-bottom: 20px; }
+    </style>
+</head>
+<body>
+<nav class="navbar navbar-expand-lg navbar-dark bg-dark">
+    <div class="container">
+        <a class="navbar-brand" href="{{ url_for('dashboard') }}">Admin Dashboard</a>
+        <div class="navbar-nav ms-auto">
+            <a class="nav-link" href="{{ url_for('dashboard') }}">Overview</a>
+            <a class="nav-link" href="{{ url_for('queries') }}">Query History</a>
+            <a class="nav-link active fw-bold" href="{{ url_for('research') }}">Research</a>
+            <a class="nav-link" href="{{ url_for('response_times') }}">Response Times</a>
+            <a class="nav-link" href="{{ url_for('logout') }}">Logout</a>
+        </div>
+    </div>
+</nav>
+
+<div class="container mt-4">
+
+    <!-- Page header -->
+    <div class="d-flex justify-content-between align-items-center mb-3">
+        <div>
+            <h2 class="mb-0">Research Analytics</h2>
+            <p class="text-muted mb-0">{{ library_name }}{% if institution_name %}, {{ institution_name }}{% endif %} — RAG Kiosk Study Data</p>
+        </div>
+        <div class="btn-group">
+            <a href="{{ url_for('research', days=7) }}"
+               class="btn btn-sm {{ 'btn-primary' if days==7 else 'btn-outline-secondary' }}">7 Days</a>
+            <a href="{{ url_for('research', days=30) }}"
+               class="btn btn-sm {{ 'btn-primary' if days==30 else 'btn-outline-secondary' }}">30 Days</a>
+            <a href="{{ url_for('research', days=90) }}"
+               class="btn btn-sm {{ 'btn-primary' if days==90 else 'btn-outline-secondary' }}">90 Days</a>
+            <a href="{{ url_for('research', days=365) }}"
+               class="btn btn-sm {{ 'btn-primary' if days==365 else 'btn-outline-secondary' }}">All Year</a>
+        </div>
+    </div>
+
+    <!-- Export banner -->
+    <div class="export-bar d-flex justify-content-between align-items-center">
+        <div>
+            <strong>Export for Academic Research</strong>
+            <span class="text-muted ms-2">CSV includes query, answer, timestamps, day/time, topics, keywords, and sources.</span>
+        </div>
+        <div class="btn-group">
+            <a href="{{ url_for('export_research', days=30) }}" class="btn btn-warning btn-sm">Last 30 Days CSV</a>
+            <a href="{{ url_for('export_research', days=90) }}" class="btn btn-warning btn-sm">Last 90 Days CSV</a>
+            <a href="{{ url_for('export_research', days=365) }}" class="btn btn-warning btn-sm">Full Year CSV</a>
+        </div>
+    </div>
+
+    <!-- Summary stat cards -->
+    {% if summary %}
+    <div class="row mb-2">
+        <div class="col-6 col-md-3">
+            <div class="card stat-card">
+                <div class="stat-num">{{ summary.total_queries or 0 }}</div>
+                <div class="stat-label">Total Queries</div>
+            </div>
+        </div>
+        <div class="col-6 col-md-3">
+            <div class="card stat-card">
+                <div class="stat-num text-success">{{ summary.successful or 0 }}</div>
+                <div class="stat-label">Successful</div>
+            </div>
+        </div>
+        <div class="col-6 col-md-3">
+            <div class="card stat-card">
+                <div class="stat-num text-warning">{{ summary.avg_response_time or '—' }}s</div>
+                <div class="stat-label">Avg Response Time</div>
+            </div>
+        </div>
+        <div class="col-6 col-md-3">
+            <div class="card stat-card">
+                <div class="stat-num text-info" style="font-size:1.2rem;">
+                    {% if summary.first_query %}
+                        {{ summary.first_query.strftime('%b %d') }}–{{ summary.last_query.strftime('%b %d, %Y') }}
+                    {% else %}—{% endif %}
+                </div>
+                <div class="stat-label">Date Range</div>
+            </div>
+        </div>
+    </div>
+    {% endif %}
+
+    <!-- Usage pattern charts -->
+    <div class="row">
+        <div class="col-md-6">
+            <div class="card">
+                <div class="card-body">
+                    <div class="section-title">Queries by Hour of Day</div>
+                    <canvas id="hourlyChart" height="180"></canvas>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-6">
+            <div class="card">
+                <div class="card-body">
+                    <div class="section-title">Queries by Day of Week</div>
+                    <canvas id="dowChart" height="180"></canvas>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Topic & keyword frequency charts -->
+    <div class="row">
+        <div class="col-md-6">
+            <div class="card">
+                <div class="card-body">
+                    <div class="section-title">Top Topics Retrieved</div>
+                    {% if topics %}
+                    <canvas id="topicChart" height="220"></canvas>
+                    {% else %}
+                    <p class="text-muted">No topic data yet — tags will populate as queries are made.</p>
+                    {% endif %}
+                </div>
+            </div>
+        </div>
+        <div class="col-md-6">
+            <div class="card">
+                <div class="card-body">
+                    <div class="section-title">Top Keywords Retrieved</div>
+                    {% if keywords %}
+                    <canvas id="keywordChart" height="220"></canvas>
+                    {% else %}
+                    <p class="text-muted">No keyword data yet.</p>
+                    {% endif %}
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Query / Answer log -->
+    <div class="card">
+        <div class="card-body">
+            <div class="d-flex justify-content-between align-items-center mb-3">
+                <div class="section-title mb-0">Query &amp; Answer Log</div>
+                <small class="text-muted">
+                    {{ queries_data.total_count }} total &nbsp;·&nbsp;
+                    Page {{ queries_data.current_page }} of {{ queries_data.total_pages }}
+                </small>
+            </div>
+
+            {% for q in queries_data.queries %}
+            <div class="card qa-card {{ '' if q.success else 'failed' }}">
+                <div class="card-body py-3">
+                    <!-- Meta row -->
+                    <div class="d-flex justify-content-between mb-2">
+                        <div>
+                            <span class="badge {{ 'bg-success' if q.success else 'bg-danger' }} me-2">
+                                {{ 'OK' if q.success else 'Error' }}
+                            </span>
+                            <strong>{{ q.timestamp.strftime('%Y-%m-%d') }}</strong>
+                            <span class="text-muted ms-1">{{ q.timestamp.strftime('%H:%M') }}</span>
+                            <span class="text-muted ms-2">({{ q.timestamp.strftime('%A') }})</span>
+                        </div>
+                        <span class="text-muted">{{ "%.2f"|format(q.response_time or 0) }}s</span>
+                    </div>
+
+                    <!-- Question -->
+                    <div class="mb-2">
+                        <span class="fw-semibold text-primary">Q:</span>
+                        {{ q.query_text }}
+                    </div>
+
+                    <!-- Answer -->
+                    {% if q.answer_text %}
+                    <div class="mb-2">
+                        <div class="fw-semibold text-secondary mb-1">A:</div>
+                        <div class="answer-text">{{ q.answer_text }}</div>
+                    </div>
+                    {% endif %}
+
+                    <!-- Source tags & links -->
+                    {% if q.source_tags %}
+                    <div class="mt-2">
+                        {% for tag in q.source_tags %}
+                        <div class="mb-1">
+                            {% if tag.get('url') %}
+                            <a href="{{ tag.url }}" class="source-link" target="_blank">
+                                {{ tag.get('title', tag.url) }}
+                            </a>
+                            {% else %}
+                            <span class="source-link">{{ tag.get('title', 'Unknown') }}</span>
+                            {% endif %}
+                            {% if tag.get('topics') %}
+                            <span class="tag-pill">{{ tag.topics }}</span>
+                            {% endif %}
+                            {% if tag.get('keywords') %}
+                            {% for kw in tag.keywords.split(',')[:4] %}
+                            <span class="tag-pill">{{ kw.strip() }}</span>
+                            {% endfor %}
+                            {% endif %}
+                        </div>
+                        {% endfor %}
+                    </div>
+                    {% elif q.sources %}
+                    <div class="mt-1">
+                        {% for src in q.sources %}
+                        <div class="source-link">{{ src }}</div>
+                        {% endfor %}
+                    </div>
+                    {% endif %}
+                </div>
+            </div>
+            {% endfor %}
+
+            <!-- Pagination -->
+            {% if queries_data.total_pages > 1 %}
+            <nav>
+                <ul class="pagination justify-content-center mb-0">
+                    {% if queries_data.current_page > 1 %}
+                    <li class="page-item">
+                        <a class="page-link" href="{{ url_for('research', days=days, page=queries_data.current_page-1) }}">‹ Prev</a>
+                    </li>
+                    {% endif %}
+                    {% for p in range([1, queries_data.current_page-2]|max,
+                                      [queries_data.total_pages+1, queries_data.current_page+3]|min) %}
+                    <li class="page-item {{ 'active' if p == queries_data.current_page else '' }}">
+                        <a class="page-link" href="{{ url_for('research', days=days, page=p) }}">{{ p }}</a>
+                    </li>
+                    {% endfor %}
+                    {% if queries_data.current_page < queries_data.total_pages %}
+                    <li class="page-item">
+                        <a class="page-link" href="{{ url_for('research', days=days, page=queries_data.current_page+1) }}">Next ›</a>
+                    </li>
+                    {% endif %}
+                </ul>
+            </nav>
+            {% endif %}
+        </div>
+    </div>
+
+</div><!-- /container -->
+
+<script>
+// ── Hourly distribution ──────────────────────────────────────────────────
+const hourlyData = {{ hourly | tojson }};
+new Chart(document.getElementById('hourlyChart'), {
+    type: 'bar',
+    data: {
+        labels: hourlyData.map(d => d.hour + ':00'),
+        datasets: [{
+            label: 'Queries',
+            data: hourlyData.map(d => d.query_count),
+            backgroundColor: 'rgba(13,110,253,0.6)',
+            borderColor: 'rgba(13,110,253,1)',
+            borderWidth: 1
+        }]
+    },
+    options: {
+        responsive: true,
+        plugins: { legend: { display: false } },
+        scales: { y: { beginAtZero: true, ticks: { stepSize: 1 } } }
+    }
+});
+
+// ── Day-of-week ──────────────────────────────────────────────────────────
+const dowData = {{ by_day | tojson }};
+new Chart(document.getElementById('dowChart'), {
+    type: 'bar',
+    data: {
+        labels: dowData.map(d => d.day),
+        datasets: [{
+            label: 'Queries',
+            data: dowData.map(d => d.query_count),
+            backgroundColor: 'rgba(25,135,84,0.6)',
+            borderColor: 'rgba(25,135,84,1)',
+            borderWidth: 1
+        }]
+    },
+    options: {
+        responsive: true,
+        plugins: { legend: { display: false } },
+        scales: { y: { beginAtZero: true, ticks: { stepSize: 1 } } }
+    }
+});
+
+// ── Topic frequency ──────────────────────────────────────────────────────
+{% if topics %}
+const topicData = {{ topics | tojson }};
+new Chart(document.getElementById('topicChart'), {
+    type: 'bar',
+    data: {
+        labels: topicData.map(d => d.topic),
+        datasets: [{
+            label: 'Occurrences',
+            data: topicData.map(d => d.count),
+            backgroundColor: 'rgba(220,53,69,0.6)',
+            borderColor: 'rgba(220,53,69,1)',
+            borderWidth: 1
+        }]
+    },
+    options: {
+        indexAxis: 'y',
+        responsive: true,
+        plugins: { legend: { display: false } },
+        scales: { x: { beginAtZero: true, ticks: { stepSize: 1 } } }
+    }
+});
+{% endif %}
+
+// ── Keyword frequency ────────────────────────────────────────────────────
+{% if keywords %}
+const kwData = {{ keywords[:20] | tojson }};
+new Chart(document.getElementById('keywordChart'), {
+    type: 'bar',
+    data: {
+        labels: kwData.map(d => d.keyword),
+        datasets: [{
+            label: 'Occurrences',
+            data: kwData.map(d => d.count),
+            backgroundColor: 'rgba(255,193,7,0.7)',
+            borderColor: 'rgba(255,193,7,1)',
+            borderWidth: 1
+        }]
+    },
+    options: {
+        indexAxis: 'y',
+        responsive: true,
+        plugins: { legend: { display: false } },
+        scales: { x: { beginAtZero: true, ticks: { stepSize: 1 } } }
+    }
+});
+{% endif %}
+</script>
+
+</body>
+</html>

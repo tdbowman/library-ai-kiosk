@@ -1,0 +1,11 @@
+# Linux: one run of the nightly website refresh; started by library-kiosk-nightly.timer.
+# Replace APP_DIR and KIOSK_USER. The refresh restarts the kiosk with `pkill`; under
+# systemd, Restart=always in library-kiosk.service brings it back with the new index.
+[Unit]
+Description=Library AI kiosk nightly content refresh
+
+[Service]
+Type=oneshot
+User=KIOSK_USER
+WorkingDirectory=APP_DIR
+ExecStart=APP_DIR/venv/bin/python nightly_refresh.py

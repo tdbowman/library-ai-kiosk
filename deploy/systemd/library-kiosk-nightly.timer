@@ -1,0 +1,12 @@
+# Linux: run library-kiosk-nightly.service at 02:30 every night.
+#   sudo cp deploy/systemd/library-kiosk-nightly.* /etc/systemd/system/
+#   sudo systemctl daemon-reload && sudo systemctl enable --now library-kiosk-nightly.timer
+[Unit]
+Description=Nightly refresh of the library kiosk's content
+
+[Timer]
+OnCalendar=*-*-* 02:30:00
+Persistent=true
+
+[Install]
+WantedBy=timers.target

@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN"
+  "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+    <!-- Nightly refresh of the library website content (nightly_refresh.py), 02:30.
+         Replace APP_DIR with the full path of the app folder, then:
+           cp deploy/launchd/edu.example.kiosk.nightly-refresh.plist ~/Library/LaunchAgents/
+           launchctl load ~/Library/LaunchAgents/edu.example.kiosk.nightly-refresh.plist
+         A LaunchAgent runs only while its user is logged in: set the Mac to log in
+         automatically after a power cut (System Settings > Users & Groups). -->
+    <key>Label</key>
+    <string>edu.example.kiosk.nightly-refresh</string>
+    <key>ProgramArguments</key>
+    <array>
+        <string>APP_DIR/venv/bin/python</string>
+        <string>APP_DIR/nightly_refresh.py</string>
+    </array>
+    <key>WorkingDirectory</key>
+    <string>APP_DIR</string>
+    <key>StartCalendarInterval</key>
+    <dict>
+        <key>Hour</key>
+        <integer>2</integer>
+        <key>Minute</key>
+        <integer>30</integer>
+    </dict>
+    <key>StandardOutPath</key>
+    <string>APP_DIR/logs/nightly-refresh-out.log</string>
+    <key>StandardErrorPath</key>
+    <string>APP_DIR/logs/nightly-refresh-err.log</string>
+</dict>
+</plist>

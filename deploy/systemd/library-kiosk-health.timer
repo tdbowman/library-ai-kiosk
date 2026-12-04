@@ -1,0 +1,10 @@
+# Linux: run health-check.sh every 5 minutes (pairs with library-kiosk-health.service).
+[Unit]
+Description=Library AI kiosk health check
+
+[Timer]
+OnBootSec=5min
+OnUnitActiveSec=5min
+
+[Install]
+WantedBy=timers.target
