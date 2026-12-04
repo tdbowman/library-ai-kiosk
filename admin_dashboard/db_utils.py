@@ -297,13 +297,15 @@ class DatabaseManager:
             logger.error(f"Error getting failed queries: {str(e)}")
             raise
 
-    def get_queries_and_answers(self, page: int = 1, per_page: int = 20):
+    def get_queries_and_answers(self, page: int = 1, per_page: int = 20, days: int | None = None):
         """
         Get paginated queries with answers and source tags.
 
         Args:
             page: The page to return, starting at 1.
             per_page: How many queries make up one page.
+            days: Only include queries from this many days back from today.
+                None (the default) includes every query.
 
         Returns:
             A dict with keys:
@@ -311,7 +313,7 @@ class DatabaseManager:
                 timestamp, query_text, response_time, success, error_message,
                 query_variations, sources, answer_text and source_tags (the
                 JSONB list of per-source tag dicts, or None);
-              'total_count': the number of queries in the table;
+              'total_count': the number of queries (in the period, if days is given);
               'total_pages': the number of pages (0 if there are no queries);
               'current_page': the page that was asked for.
 
@@ -321,18 +323,23 @@ class DatabaseManager:
         try:
             with psycopg2.connect(**self.conn_params) as conn:
                 with conn.cursor(cursor_factory=DictCursor) as cur:
-                    cur.execute("SELECT COUNT(*) FROM queries")
+                    if days is None:
+                        where, params = "", ()
+                    else:
+                        where, params = "WHERE timestamp >= CURRENT_DATE - %s", (days,)
+                    cur.execute(f"SELECT COUNT(*) FROM queries {where}", params)
                     total_count = cur.fetchone()[0]
 
                     offset = (page - 1) * per_page
-                    cur.execute("""
+                    cur.execute(f"""
                         SELECT id, timestamp, query_text, response_time, success,
                                error_message, query_variations, sources,
                                answer_text, source_tags
                         FROM queries
+                        {where}
                         ORDER BY timestamp DESC
                         LIMIT %s OFFSET %s
-                    """, (per_page, offset))
+                    """, params + (per_page, offset))
 
                     return {
                         'queries': cur.fetchall(),

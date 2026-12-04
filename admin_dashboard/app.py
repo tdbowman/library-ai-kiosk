@@ -195,8 +195,7 @@ def research():
     """
     Research analytics page: when people ask, which topics and keywords come up.
 
-    Also lists the questions and answers, 25 to a page (the list is not limited
-    to the selected period).
+    Also lists the questions and answers from the same period, 25 to a page.
 
     Query string: days (default 30) and page (default 1).
 
@@ -212,7 +211,7 @@ def research():
     by_day = db.get_dayofweek_distribution(days)
     topics = db.get_topic_frequency(days)
     keywords = db.get_keyword_frequency(days)
-    queries_data = db.get_queries_and_answers(page, per_page)
+    queries_data = db.get_queries_and_answers(page, per_page, days=days)
 
     return render_template('research.html',
                            summary=summary,

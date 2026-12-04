@@ -315,7 +315,7 @@ def load_cache():
     return list(latest().values())
 
 
-def add_tags(docs, recs):
+def add_tags(docs):
     """
     Insert one line of AI keywords after each chunk's header.
 
@@ -328,7 +328,6 @@ def add_tags(docs, recs):
     Args:
         docs: (chunk text, metadata) pairs; chunks are grouped into pages by
             metadata "url".
-        recs: The cached page records the chunks came from (not currently used).
 
     Returns:
         New list of (chunk text, metadata) pairs with a "Keywords: ..." line
@@ -398,7 +397,7 @@ def update_pages(args):
     recs = [r for r in load_cache() if canon(r["url"]) in wanted]
     docs = [d for r in recs for d in page_docs(r, splitter, count_tokens)]
     if info.get("tags"):
-        docs = add_tags(docs, recs)
+        docs = add_tags(docs)
     if not docs:
         log.error(f"No cached content for {sorted(wanted)}; nothing changed")
         return
@@ -467,7 +466,7 @@ def main():
              f"databases not on the website's A-Z list)")
     docs += local
     if args.tags:
-        docs = add_tags(docs, recs)
+        docs = add_tags(docs)
     sizes = sorted(count_tokens(t) for t, _ in docs)
     kinds = {}
     for _, m in docs:
