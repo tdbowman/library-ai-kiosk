@@ -3,3 +3,4 @@
 #   pip install -r desktop/requirements.txt
 #   python desktop/main.py
 PyQt6>=6.6.0
+segno>=1.6        # QR codes for links in kiosk mode

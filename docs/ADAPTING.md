@@ -29,7 +29,10 @@ The code has no library-specific details in it. Four things make it yours:
 | `crawler_user_agent` | How the crawler identifies itself to your website. Include a contact URL. | `DU-RebeccaCrownLibrary-Kiosk-SiteMapper/1.0 (+https://research.dom.edu)` |
 | `no_info_answer.en` | The reply when nothing relevant is found: how to reach a librarian, with a link | |
 | `no_info_answer.es` | The same reply in Spanish. Having it turns on the kiosk's English/Español switch. | |
-| `kiosk_translations.es` | `kiosk_title` and `kiosk_intro` in Spanish (without them, the English ones are shown) | |
+| `kiosk_translations.es` | `kiosk_title`, `kiosk_intro` and `help_line` in Spanish (without them, the English ones are shown) | |
+| `help_line` | Desktop app: one sentence on how to reach a person | |
+| `suggested_questions` | Desktop app: up to 6 questions per language to tap on the first screen. Test that each gets a good answer. | |
+| `brand_color` | Desktop app: main color, `"#RRGGBB"`, dark enough for white text; `""` for the default navy | `""` |
 | `library_docs_dir` | Folder of your own guides | `library_docs` |
 
 `no_info_answer` is the reply people get for every question the kiosk can't answer,

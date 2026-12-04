@@ -10,9 +10,33 @@
   "kiosk_translations": {
     "es": {
       "kiosk_title": "Quiosco de la Biblioteca Rebecca Crown de DU",
-      "kiosk_intro": "Haz preguntas sobre las guías y los recursos de la Biblioteca Rebecca Crown. El sistema de IA buscará en la información disponible y te dará respuestas con sus fuentes."
+      "kiosk_intro": "Haz preguntas sobre las guías y los recursos de la Biblioteca Rebecca Crown. El sistema de IA buscará en la información disponible y te dará respuestas con sus fuentes.",
+      "help_line": "¿Prefieres hablar con una persona? Usa el chat 24/7 en el sitio web de la biblioteca, llama al 708-524-6875, envía un texto al 708-315-6403 o escribe a reference@dom.edu."
     }
   },
+
+  "help_line": "Prefer a person? Use the 24/7 chat on the library website, call 708-524-6875, text 708-315-6403, or email reference@dom.edu.",
+
+  "suggested_questions": {
+    "en": [
+      "What are the library hours?",
+      "How do I renew a book?",
+      "How do I print in the library?",
+      "How do I reserve a study room?",
+      "How do I find scholarly articles?",
+      "How do I get a book from another library?"
+    ],
+    "es": [
+      "¿Cuál es el horario de la biblioteca?",
+      "¿Cómo renuevo un libro?",
+      "¿Cómo imprimo en la biblioteca?",
+      "¿Cómo reservo una sala de estudio?",
+      "¿Cómo encuentro artículos académicos?",
+      "¿Cómo pido un libro de otra biblioteca?"
+    ]
+  },
+
+  "brand_color": "",
 
   "website": {
     "home_url": "https://research.dom.edu/home",

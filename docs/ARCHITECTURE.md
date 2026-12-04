@@ -146,7 +146,7 @@ nightly refresh uses the same script as its gate.
 | `health-check.sh` | 5-minute health check and alerts |
 | `start-app.sh`, `run-daemon.sh`, `run-admin.sh`, `setup-daemon.sh`, `refresh-hours.sh` | Starting and scheduling |
 | `admin_dashboard/` | Flask dashboard reading the analytics tables (psycopg2) |
-| `desktop/` | PyQt6 desktop kiosk using the same engine |
+| `desktop/` | PyQt6 desktop kiosk using the same engine (`main.py`), its theme and texts, and `ux_audit.py` (usability checks) |
 | `eval/` | Test runner, comparison and test-question generator |
 | `deploy/` | nginx, launchd and systemd examples |
 

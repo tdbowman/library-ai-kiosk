@@ -42,7 +42,7 @@ The kiosk is a web page. You can run it in any of these ways:
 |---|---|
 | **On their own devices**: a link on your website, or a QR code at the desk | The server only ([docs/SETUP.md](docs/SETUP.md)) |
 | **A walk-up kiosk**: a tablet, touchscreen or computer in the library showing the page full-screen | The server, plus a browser in kiosk mode ([docs/DEPLOYMENT.md](docs/DEPLOYMENT.md)) |
-| **A dedicated kiosk app**: an app window instead of a browser | The server, plus [desktop/](desktop/) |
+| **A dedicated kiosk app**: a full-screen app instead of a browser, designed and checked for walk-up use (suggested questions, larger text, QR codes for links) | The server, plus [desktop/](desktop/) |
 
 ## What you need
 
@@ -106,7 +106,7 @@ politeness.py          follows the website's robots.txt and crawl delay
 library_docs/          guides you write yourself, added to the index (Dominican's as examples)
 eval/                  test questions and the test runner
 admin_dashboard/       staff analytics dashboard (Flask)
-desktop/               optional desktop kiosk app (PyQt6)
+desktop/               optional desktop kiosk app (PyQt6), with its design notes and usability checks
 deploy/                nginx, macOS (launchd) and Linux (systemd) service examples
 *.sh                   start, health-check and service scripts
 docs/                  the guides listed above

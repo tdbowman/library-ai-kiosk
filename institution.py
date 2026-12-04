@@ -51,8 +51,13 @@ class Institution:
         no_info_answer: Language code -> reply used when nothing relevant is found.
             Its language codes are the languages the kiosk offers.
         library_docs_dir: Folder of hand-written Markdown guides added to the index.
-        kiosk_translations: Language code -> {"kiosk_title": ..., "kiosk_intro": ...},
-            the kiosk heading and introduction in languages other than English.
+        kiosk_translations: Language code -> {"kiosk_title": ..., "kiosk_intro": ...,
+            "help_line": ...}, the kiosk text in languages other than English.
+        help_line: One short line on how to reach a person (desktop app footer).
+        suggested_questions: Language code -> up to 6 example questions shown
+            before the first question (desktop app). Pick ones the kiosk answers well.
+        brand_color: Main color of the desktop app, as "#RRGGBB" (dark enough for
+            white text on it); "" uses the default navy.
     """
     library_name: str
     institution_name: str
@@ -71,6 +76,9 @@ class Institution:
     no_info_answer: Dict[str, str] = field(default_factory=dict)
     library_docs_dir: str = "library_docs"
     kiosk_translations: Dict[str, Dict[str, str]] = field(default_factory=dict)
+    help_line: str = ""
+    suggested_questions: Dict[str, list] = field(default_factory=dict)
+    brand_color: str = ""
 
     @property
     def full_name(self) -> str:
@@ -87,7 +95,7 @@ class Institution:
         The kiosk title or introduction in a language.
 
         Args:
-            name: "kiosk_title" or "kiosk_intro".
+            name: "kiosk_title", "kiosk_intro" or "help_line".
             lang: Language code, e.g. "es".
 
         Returns:

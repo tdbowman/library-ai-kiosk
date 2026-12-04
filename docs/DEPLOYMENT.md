@@ -162,7 +162,7 @@ the conversation after 2 minutes without activity, so the next person starts fre
 | **iPad** | Settings → Accessibility → **Guided Access**; open the kiosk in Safari (Add to Home Screen gives a full-screen icon), triple-click to lock |
 | **Chromebook** (managed) | Google Admin: a **kiosk app** or **Managed Guest Session** opening the kiosk address |
 | **Mac or Windows with Chrome** | Start Chrome in kiosk mode: `open -a "Google Chrome" --args --kiosk https://kiosk.library.example.edu` (Windows: `chrome.exe --kiosk https://...`); for Windows, see also **Assigned Access** |
-| **Any computer** | The [desktop app](../desktop/README.md), which can't browse to other sites |
+| **Any computer** | The [desktop app](../desktop/README.md) with `--kiosk`: full screen, can't be closed or used to browse; links appear as QR codes for visitors' phones |
 
 Things that make a walk-up kiosk work well:
 
