@@ -25,9 +25,9 @@ library-specific is in one settings file.
 - **Stays current by itself.** A nightly job re-reads pages that changed, rebuilds the
   search index, tests it, and switches over only if the new index tests as well as
   the old one.
-- **Spanish answers (in testing).** The answering engine can take a question in Spanish,
-  search your English content, and answer in Spanish. The kiosk screen's language switch is
-  still being built.
+- **English and Spanish (Spanish in testing).** An English/Español switch on the kiosk
+  screen changes the page's text, and Spanish questions are searched against your English
+  content and answered in Spanish. The page returns to English when the conversation clears.
 - **Kiosk-friendly.** Answers appear as they are written. The conversation clears after
   2 minutes without activity, and people can email themselves a transcript.
 - **Analytics for staff.** A password-protected dashboard shows what people ask,

@@ -7,6 +7,13 @@
   "kiosk_intro": "Ask questions about the Rebecca Crown Library's guides and resources. The AI system will search through the available information and provide relevant answers with source citations.",
   "logo": "crownLogos/small_logo.jpeg",
 
+  "kiosk_translations": {
+    "es": {
+      "kiosk_title": "Quiosco de la Biblioteca Rebecca Crown de DU",
+      "kiosk_intro": "Haz preguntas sobre las guías y los recursos de la Biblioteca Rebecca Crown. El sistema de IA buscará en la información disponible y te dará respuestas con sus fuentes."
+    }
+  },
+
   "website": {
     "home_url": "https://research.dom.edu/home",
     "guides_host": "research.dom.edu",

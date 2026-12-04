@@ -135,7 +135,7 @@ nightly refresh uses the same script as its gate.
 
 | File | Role |
 |---|---|
-| `app.py` | Streamlit kiosk page: form, streaming answer, sources, transcript email, 2-minute clear |
+| `app.py` | Streamlit kiosk page: form, streaming answer, sources, transcript email, 2-minute clear, English/Español switch (`UI_TEXT`) |
 | `llamaindex_rag.py` | Answering engine (`LlamaIndexRAGAdapter`, `StreamingAnswer`, prompts) |
 | `institution.py`, `institution.json` | Library-specific settings |
 | `db_utils.py` | Writes questions, errors and daily totals to PostgreSQL (psycopg 3) |

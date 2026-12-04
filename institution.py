@@ -49,7 +49,10 @@ class Institution:
         example_source_url: A real page address the AI copies as its citation format.
         crawler_user_agent: How the crawler identifies itself to the library website.
         no_info_answer: Language code -> reply used when nothing relevant is found.
+            Its language codes are the languages the kiosk offers.
         library_docs_dir: Folder of hand-written Markdown guides added to the index.
+        kiosk_translations: Language code -> {"kiosk_title": ..., "kiosk_intro": ...},
+            the kiosk heading and introduction in languages other than English.
     """
     library_name: str
     institution_name: str
@@ -67,11 +70,31 @@ class Institution:
     crawler_user_agent: str
     no_info_answer: Dict[str, str] = field(default_factory=dict)
     library_docs_dir: str = "library_docs"
+    kiosk_translations: Dict[str, Dict[str, str]] = field(default_factory=dict)
 
     @property
     def full_name(self) -> str:
         """"Rebecca Crown Library, Dominican University" (used in the AI's instructions)."""
         return f"{self.library_name}, {self.institution_name}"
+
+    @property
+    def languages(self) -> tuple:
+        """Language codes the kiosk offers: "en", then the others in no_info_answer."""
+        return ("en",) + tuple(k for k in self.no_info_answer if k != "en")
+
+    def kiosk_text(self, name: str, lang: str = "en") -> str:
+        """
+        The kiosk title or introduction in a language.
+
+        Args:
+            name: "kiosk_title" or "kiosk_intro".
+            lang: Language code, e.g. "es".
+
+        Returns:
+            The translation from kiosk_translations, or the English text if
+            there is none for that language.
+        """
+        return self.kiosk_translations.get(lang, {}).get(name) or getattr(self, name)
 
     @property
     def logo_path(self) -> str:

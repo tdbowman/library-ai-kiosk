@@ -28,7 +28,8 @@ The code has no library-specific details in it. Four things make it yours:
 | `website.example_source_url` | Any real page on your site; the AI copies its form when citing | an FAQ address |
 | `crawler_user_agent` | How the crawler identifies itself to your website. Include a contact URL. | `DU-RebeccaCrownLibrary-Kiosk-SiteMapper/1.0 (+https://research.dom.edu)` |
 | `no_info_answer.en` | The reply when nothing relevant is found: how to reach a librarian, with a link | |
-| `no_info_answer.es` | The same reply in Spanish (needed only for Spanish answers) | |
+| `no_info_answer.es` | The same reply in Spanish. Having it turns on the kiosk's English/Español switch. | |
+| `kiosk_translations.es` | `kiosk_title` and `kiosk_intro` in Spanish (without them, the English ones are shown) | |
 | `library_docs_dir` | Folder of your own guides | `library_docs` |
 
 `no_info_answer` is the reply people get for every question the kiosk can't answer,
@@ -152,9 +153,15 @@ are in Spanish (same `gold` pages) and test with `--lang es`; see
 ## Other languages
 
 Spanish is built in: the question is translated to English for searching, and the
-answer is written in Spanish. Adding another language means adding to
-`llamaindex_rag.py`: a code in `LANGUAGES`, a line in its answer instructions (copy
-`QA_PROMPT_ES`), and an entry in `no_info_answer`. Test it with a translated question set
+answer is written in Spanish. On the kiosk screen, an English/Español switch sits beside
+the title. It appears when `no_info_answer` has an `es` entry. The page goes back to
+English whenever the conversation is cleared (by the button or after 2 minutes), and
+a link ending in `?lang=es` opens it in Spanish (for a Spanish sign or QR code).
+
+Adding another language means adding to `llamaindex_rag.py`: a code in `LANGUAGES`, a
+line in its answer instructions (copy `QA_PROMPT_ES`); to `app.py`: the page's text in
+`UI_TEXT` and the language's name in `LANGUAGE_NAMES`; and to `institution.json`: an
+entry in `no_info_answer` and in `kiosk_translations`. Test it with a translated question set
 before offering it. The answer model is small, so have a fluent speaker check the answers.
 
 If your website itself is in another language, choose models that handle it (both
