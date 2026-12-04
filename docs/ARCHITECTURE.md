@@ -156,6 +156,6 @@ Created automatically by `db_utils.py` on first run.
 
 | Table | One row per | Columns |
 |---|---|---|
-| `queries` | Question | `timestamp`, `query_text`, `response_time`, `success`, `error_message`, `query_variations`, `sources`, `answer_text`, `source_tags` (JSON) |
+| `queries` | Question | `timestamp`, `query_text`, `response_time`, `success`, `error_message`, `query_variations`, `sources`, `answer_text`, `source_tags` (JSON), `language` (`en`/`es`, the kiosk language chosen) |
 | `usage_stats` | Day | `date`, `total_queries`, `successful_queries`, `failed_queries`, `avg_response_time` |
 | `error_logs` | Error | `timestamp`, `query_text`, `error_type`, `error_message`, `stack_trace` |

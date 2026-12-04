@@ -77,7 +77,7 @@ counts as down. It alerts once per outage, not every 5 minutes.
 | **Dashboard** | Questions per day, success rate, recent errors and failed questions |
 | **Queries** | Every question with its answer, newest first |
 | **Response times** | How long answers take, by day and hour |
-| **Research** | When people ask (hour, weekday), common topics and keywords, CSV export |
+| **Research** | When people ask (hour, weekday), English/Spanish split, common topics and keywords, questions filtered by language, CSV export |
 
 The **Clean Up Test Data** form on the dashboard deletes everything between two
 dates. Use it after testing, so your statistics show real use only.
@@ -87,11 +87,11 @@ content. To list the most common ones:
 
 ```sql
 -- psql library_stats
-SELECT query_text, COUNT(*) AS times_asked
+SELECT query_text, language, COUNT(*) AS times_asked
 FROM queries
 WHERE answer_text ILIKE '%don''t have that information%'
    OR answer_text ILIKE '%no tengo esa información%'
-GROUP BY query_text ORDER BY times_asked DESC LIMIT 25;
+GROUP BY query_text, language ORDER BY times_asked DESC LIMIT 25;
 ```
 
 Fix a gap by improving the website page, or by adding a section to `library_docs/`.

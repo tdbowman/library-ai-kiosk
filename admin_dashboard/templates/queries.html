@@ -82,6 +82,7 @@
                             <span class="badge {% if query.success %}bg-success{% else %}bg-danger{% endif %}">
                                 {{ "Success" if query.success else "Failed" }}
                             </span>
+                            {% if query.language and query.language != 'en' %}<span class="badge bg-info text-dark ms-1">{{ query.language|upper }}</span>{% endif %}
                             <span class="ms-2">{{ query.timestamp.strftime('%Y-%m-%d %H:%M:%S') }}</span>
                             <span class="ms-2">Response time: {{ "%.2f"|format(query.response_time) }}s</span>
                         </div>

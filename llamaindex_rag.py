@@ -606,7 +606,7 @@ class LlamaIndexRAGAdapter:
         try:
             # Sync calls avoid event loop issues with Streamlit's multi-rerun model
             response = self.answer(query, streaming=False, lang=lang)
-            return self._finalize(query, response, str(response.response), start_time)
+            return self._finalize(query, response, str(response.response), start_time, lang)
 
         except Exception as e:
             return self._fail(query, e, start_time, lang)
@@ -629,7 +629,8 @@ class LlamaIndexRAGAdapter:
         """
         return StreamingAnswer(self, query, lang)
 
-    def _finalize(self, query: str, response, answer_text: str, start_time: float) -> FinalResult:
+    def _finalize(self, query: str, response, answer_text: str, start_time: float,
+                  lang: str = 'en') -> FinalResult:
         """
         Build the FinalResult from a completed response and log it to the database.
 
@@ -644,6 +645,7 @@ class LlamaIndexRAGAdapter:
                 .source_nodes and .metadata are read for sources and query variations.
             answer_text: The full answer text (for streaming, the joined chunks).
             start_time: time.time() when the question arrived, for the response time.
+            lang: 'en' or 'es': the language the question was asked in (logged).
 
         Returns:
             A FinalResult with the answer, query variations (empty unless the
@@ -708,6 +710,7 @@ class LlamaIndexRAGAdapter:
             sources=sources,
             answer_text=answer_text,
             source_tags=source_details,
+            language=lang,
         )
 
         logger.info(f"  ✓ Query completed in {execution_time:.2f}s")
@@ -732,7 +735,7 @@ class LlamaIndexRAGAdapter:
             query: The visitor's question as asked.
             e: The exception that stopped the answer.
             start_time: time.time() when the question arrived, for the response time.
-            lang: 'en' or 'es': the language of the apology.
+            lang: 'en' or 'es': the language of the apology (also logged).
 
         Returns:
             A FinalResult whose answer is the apology (ERROR_ANSWERS) including the
@@ -748,7 +751,8 @@ class LlamaIndexRAGAdapter:
             query_text=query,
             response_time=execution_time,
             success=False,
-            error_message=error_msg
+            error_message=error_msg,
+            language=lang,
         )
 
         self.db.log_error(
@@ -839,7 +843,7 @@ class StreamingAnswer:
             return
 
         self.result = self._adapter._finalize(
-            self._query, self._response, "".join(parts), self._start_time
+            self._query, self._response, "".join(parts), self._start_time, self._lang
         )
 
 

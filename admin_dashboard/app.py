@@ -195,9 +195,11 @@ def research():
     """
     Research analytics page: when people ask, which topics and keywords come up.
 
-    Also lists the questions and answers from the same period, 25 to a page.
+    Also lists the questions and answers from the same period, 25 to a page,
+    optionally only those asked in one kiosk language.
 
-    Query string: days (default 30) and page (default 1).
+    Query string: days (default 30), page (default 1) and language ("en" or
+    "es"; anything else lists every language).
 
     Returns:
         The rendered research.html page.
@@ -211,7 +213,8 @@ def research():
     by_day = db.get_dayofweek_distribution(days)
     topics = db.get_topic_frequency(days)
     keywords = db.get_keyword_frequency(days)
-    queries_data = db.get_queries_and_answers(page, per_page, days=days)
+    language = request.args.get('language') if request.args.get('language') in ('en', 'es') else None
+    queries_data = db.get_queries_and_answers(page, per_page, days=days, language=language)
 
     return render_template('research.html',
                            summary=summary,
@@ -220,7 +223,8 @@ def research():
                            topics=topics,
                            keywords=keywords,
                            queries_data=queries_data,
-                           days=days)
+                           days=days,
+                           language=language)
 
 
 @app.route('/export-research')

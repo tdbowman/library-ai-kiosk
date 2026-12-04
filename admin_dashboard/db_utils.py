@@ -66,7 +66,8 @@ class DatabaseManager:
                     cur.execute("""
                         ALTER TABLE queries
                             ADD COLUMN IF NOT EXISTS answer_text TEXT,
-                            ADD COLUMN IF NOT EXISTS source_tags JSONB
+                            ADD COLUMN IF NOT EXISTS source_tags JSONB,
+                            ADD COLUMN IF NOT EXISTS language VARCHAR(8) NOT NULL DEFAULT 'en'
                     """)
 
                     # Create usage_stats table
@@ -297,7 +298,8 @@ class DatabaseManager:
             logger.error(f"Error getting failed queries: {str(e)}")
             raise
 
-    def get_queries_and_answers(self, page: int = 1, per_page: int = 20, days: int | None = None):
+    def get_queries_and_answers(self, page: int = 1, per_page: int = 20, days: int | None = None,
+                                language: str | None = None):
         """
         Get paginated queries with answers and source tags.
 
@@ -306,14 +308,16 @@ class DatabaseManager:
             per_page: How many queries make up one page.
             days: Only include queries from this many days back from today.
                 None (the default) includes every query.
+            language: Only include queries asked in this kiosk language ('en'
+                or 'es'). None (the default) includes every language.
 
         Returns:
             A dict with keys:
               'queries': DictCursor rows for this page, newest first, with id,
                 timestamp, query_text, response_time, success, error_message,
-                query_variations, sources, answer_text and source_tags (the
+                query_variations, sources, answer_text, language and source_tags (the
                 JSONB list of per-source tag dicts, or None);
-              'total_count': the number of queries (in the period, if days is given);
+              'total_count': the number of queries matching days and language;
               'total_pages': the number of pages (0 if there are no queries);
               'current_page': the page that was asked for.
 
@@ -323,10 +327,14 @@ class DatabaseManager:
         try:
             with psycopg2.connect(**self.conn_params) as conn:
                 with conn.cursor(cursor_factory=DictCursor) as cur:
-                    if days is None:
-                        where, params = "", ()
-                    else:
-                        where, params = "WHERE timestamp >= CURRENT_DATE - %s", (days,)
+                    conditions, params = [], ()
+                    if days is not None:
+                        conditions.append("timestamp >= CURRENT_DATE - %s")
+                        params += (days,)
+                    if language:
+                        conditions.append("language = %s")
+                        params += (language,)
+                    where = ("WHERE " + " AND ".join(conditions)) if conditions else ""
                     cur.execute(f"SELECT COUNT(*) FROM queries {where}", params)
                     total_count = cur.fetchone()[0]
 
@@ -334,7 +342,7 @@ class DatabaseManager:
                     cur.execute(f"""
                         SELECT id, timestamp, query_text, response_time, success,
                                error_message, query_variations, sources,
-                               answer_text, source_tags
+                               answer_text, source_tags, language
                         FROM queries
                         {where}
                         ORDER BY timestamp DESC
@@ -504,8 +512,9 @@ class DatabaseManager:
         Returns:
             One DictCursor row with keys total_queries, successful,
             avg_response_time (seconds, rounded to 2 places), first_query and
-            last_query (timestamps). With no queries in the period,
-            total_queries is 0 and the other values are None.
+            last_query (timestamps), english and spanish (questions asked in
+            each kiosk language). With no queries in the period, the counts
+            are 0 and the other values are None.
 
         Raises:
             Exception: Any database error is logged and re-raised.
@@ -519,7 +528,9 @@ class DatabaseManager:
                             SUM(CASE WHEN success THEN 1 ELSE 0 END) AS successful,
                             ROUND(AVG(response_time)::numeric, 2) AS avg_response_time,
                             MIN(timestamp) AS first_query,
-                            MAX(timestamp) AS last_query
+                            MAX(timestamp) AS last_query,
+                            COUNT(*) FILTER (WHERE language = 'en') AS english,
+                            COUNT(*) FILTER (WHERE language = 'es') AS spanish
                         FROM queries
                         WHERE timestamp >= CURRENT_DATE - %s
                     """, (days,))
@@ -532,7 +543,7 @@ class DatabaseManager:
         """
         Return all query/answer data as a CSV string for download.
 
-        Columns: id, date, time, day_of_week, query, answer,
+        Columns: id, date, time, day_of_week, language, query, answer,
                  response_time_s, success, topics, keywords, services, sources
         Rows are newest first. The topics, keywords and services of all of a
         query's sources are joined with "; ", and its sources with " | ".
@@ -553,7 +564,7 @@ class DatabaseManager:
                 with conn.cursor(cursor_factory=DictCursor) as cur:
                     cur.execute("""
                         SELECT id, timestamp, query_text, answer_text,
-                               response_time, success, sources, source_tags
+                               response_time, success, sources, source_tags, language
                         FROM queries
                         WHERE timestamp >= CURRENT_DATE - %s
                         ORDER BY timestamp DESC
@@ -563,7 +574,7 @@ class DatabaseManager:
             output = io.StringIO()
             writer = csv.writer(output)
             writer.writerow([
-                'id', 'date', 'time', 'day_of_week',
+                'id', 'date', 'time', 'day_of_week', 'language',
                 'query', 'answer',
                 'response_time_s', 'success',
                 'topics', 'keywords', 'services', 'sources'
@@ -583,6 +594,7 @@ class DatabaseManager:
                     ts.strftime('%Y-%m-%d'),
                     ts.strftime('%H:%M:%S'),
                     day_names[ts.weekday() + 1 if ts.weekday() < 6 else 0],  # Mon=0→Mon
+                    row['language'],
                     row['query_text'],
                     row['answer_text'] or '',
                     f"{row['response_time']:.2f}" if row['response_time'] else '',

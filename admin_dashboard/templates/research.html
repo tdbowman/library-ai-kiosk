@@ -65,7 +65,7 @@
     <div class="export-bar d-flex justify-content-between align-items-center">
         <div>
             <strong>Export for Academic Research</strong>
-            <span class="text-muted ms-2">CSV includes query, answer, timestamps, day/time, topics, keywords, and sources.</span>
+            <span class="text-muted ms-2">CSV includes query, language, answer, timestamps, day/time, topics, keywords, and sources.</span>
         </div>
         <div class="btn-group">
             <a href="{{ url_for('export_research', days=30) }}" class="btn btn-warning btn-sm">Last 30 Days CSV</a>
@@ -77,25 +77,34 @@
     <!-- Summary stat cards -->
     {% if summary %}
     <div class="row mb-2">
-        <div class="col-6 col-md-3">
+        <div class="col-6 col-md">
             <div class="card stat-card">
                 <div class="stat-num">{{ summary.total_queries or 0 }}</div>
                 <div class="stat-label">Total Queries</div>
             </div>
         </div>
-        <div class="col-6 col-md-3">
+        <div class="col-6 col-md">
             <div class="card stat-card">
                 <div class="stat-num text-success">{{ summary.successful or 0 }}</div>
                 <div class="stat-label">Successful</div>
             </div>
         </div>
-        <div class="col-6 col-md-3">
+        <div class="col-6 col-md">
             <div class="card stat-card">
                 <div class="stat-num text-warning">{{ summary.avg_response_time or '—' }}s</div>
                 <div class="stat-label">Avg Response Time</div>
             </div>
         </div>
-        <div class="col-6 col-md-3">
+        <div class="col-6 col-md">
+            <div class="card stat-card">
+                <div class="stat-num" style="font-size:1.6rem;">
+                    {{ summary.english or 0 }} <span class="text-muted">/</span> {{ summary.spanish or 0 }}
+                    {% if summary.total_queries %}<small class="text-muted" style="font-size:0.9rem;">({{ ((summary.spanish or 0) * 100 / summary.total_queries)|round|int }}% ES)</small>{% endif %}
+                </div>
+                <div class="stat-label">English / Spanish</div>
+            </div>
+        </div>
+        <div class="col-6 col-md">
             <div class="card stat-card">
                 <div class="stat-num text-info" style="font-size:1.2rem;">
                     {% if summary.first_query %}
@@ -161,6 +170,14 @@
         <div class="card-body">
             <div class="d-flex justify-content-between align-items-center mb-3">
                 <div class="section-title mb-0">Query &amp; Answer Log</div>
+                <div class="btn-group btn-group-sm">
+                    <a href="{{ url_for('research', days=days) }}"
+                       class="btn {{ 'btn-primary' if not language else 'btn-outline-secondary' }}">All</a>
+                    <a href="{{ url_for('research', days=days, language='en') }}"
+                       class="btn {{ 'btn-primary' if language=='en' else 'btn-outline-secondary' }}">English</a>
+                    <a href="{{ url_for('research', days=days, language='es') }}"
+                       class="btn {{ 'btn-primary' if language=='es' else 'btn-outline-secondary' }}">Spanish</a>
+                </div>
                 <small class="text-muted">
                     {{ queries_data.total_count }} total &nbsp;·&nbsp;
                     Page {{ queries_data.current_page }} of {{ queries_data.total_pages }}
@@ -176,6 +193,7 @@
                             <span class="badge {{ 'bg-success' if q.success else 'bg-danger' }} me-2">
                                 {{ 'OK' if q.success else 'Error' }}
                             </span>
+                            {% if q.language and q.language != 'en' %}<span class="badge bg-info text-dark me-2">{{ q.language|upper }}</span>{% endif %}
                             <strong>{{ q.timestamp.strftime('%Y-%m-%d') }}</strong>
                             <span class="text-muted ms-1">{{ q.timestamp.strftime('%H:%M') }}</span>
                             <span class="text-muted ms-2">({{ q.timestamp.strftime('%A') }})</span>
@@ -237,18 +255,18 @@
                 <ul class="pagination justify-content-center mb-0">
                     {% if queries_data.current_page > 1 %}
                     <li class="page-item">
-                        <a class="page-link" href="{{ url_for('research', days=days, page=queries_data.current_page-1) }}">‹ Prev</a>
+                        <a class="page-link" href="{{ url_for('research', days=days, language=language, page=queries_data.current_page-1) }}">‹ Prev</a>
                     </li>
                     {% endif %}
                     {% for p in range([1, queries_data.current_page-2]|max,
                                       [queries_data.total_pages+1, queries_data.current_page+3]|min) %}
                     <li class="page-item {{ 'active' if p == queries_data.current_page else '' }}">
-                        <a class="page-link" href="{{ url_for('research', days=days, page=p) }}">{{ p }}</a>
+                        <a class="page-link" href="{{ url_for('research', days=days, language=language, page=p) }}">{{ p }}</a>
                     </li>
                     {% endfor %}
                     {% if queries_data.current_page < queries_data.total_pages %}
                     <li class="page-item">
-                        <a class="page-link" href="{{ url_for('research', days=days, page=queries_data.current_page+1) }}">Next ›</a>
+                        <a class="page-link" href="{{ url_for('research', days=days, language=language, page=queries_data.current_page+1) }}">Next ›</a>
                     </li>
                     {% endif %}
                 </ul>

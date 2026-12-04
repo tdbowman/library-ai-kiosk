@@ -50,7 +50,8 @@ class DatabaseManager:
         Initialize database tables.
 
         Creates queries, usage_stats and error_logs if they do not exist, and adds
-        the answer_text and source_tags columns to an older queries table.
+        the answer_text, source_tags and language columns to an older queries
+        table (questions logged before the language column count as English).
 
         Raises:
             Exception: Any database error is logged and re-raised.
@@ -70,7 +71,8 @@ class DatabaseManager:
                             query_variations TEXT[],
                             sources TEXT[],
                             answer_text TEXT,
-                            source_tags JSONB
+                            source_tags JSONB,
+                            language VARCHAR(8) NOT NULL DEFAULT 'en'
                         )
                     """)
 
@@ -78,7 +80,8 @@ class DatabaseManager:
                     cur.execute("""
                         ALTER TABLE queries
                             ADD COLUMN IF NOT EXISTS answer_text TEXT,
-                            ADD COLUMN IF NOT EXISTS source_tags JSONB
+                            ADD COLUMN IF NOT EXISTS source_tags JSONB,
+                            ADD COLUMN IF NOT EXISTS language VARCHAR(8) NOT NULL DEFAULT 'en'
                     """)
 
                     # Create usage_stats table
@@ -114,7 +117,7 @@ class DatabaseManager:
 
     def log_query(self, query_text: str, response_time: float, success: bool = True,
                   error_message: str = None, query_variations: list = None, sources: list = None,
-                  answer_text: str = None, source_tags: list = None):
+                  answer_text: str = None, source_tags: list = None, language: str = 'en'):
         """
         Log a query, its answer, and source tag metadata.
 
@@ -132,6 +135,7 @@ class DatabaseManager:
             source_tags: One dict per source with 'title', 'url' and optional
                 'topics', 'keywords' and 'services'; stored as JSONB for the
                 admin dashboard's research charts.
+            language: The kiosk language the question was asked in ('en' or 'es').
 
         Returns:
             The id of the new row in the queries table.
@@ -145,11 +149,12 @@ class DatabaseManager:
                 with conn.cursor() as cur:
                     cur.execute("""
                         INSERT INTO queries (query_text, response_time, success, error_message,
-                                           query_variations, sources, answer_text, source_tags)
-                        VALUES (%s, %s, %s, %s, %s, %s, %s, %s::jsonb)
+                                           query_variations, sources, answer_text, source_tags,
+                                           language)
+                        VALUES (%s, %s, %s, %s, %s, %s, %s, %s::jsonb, %s)
                         RETURNING id
                     """, (query_text, response_time, success, error_message,
-                         query_variations, sources, answer_text, tags_json))
+                         query_variations, sources, answer_text, tags_json, language))
                     query_id = cur.fetchone()[0]
 
                     # Update daily usage stats
