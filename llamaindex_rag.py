@@ -82,7 +82,7 @@ EMBEDDING_MODEL = os.getenv('EMBEDDING_MODEL', 'nomic-embed-text')
 # records it in the index's BUILD_INFO.json).
 EMBED_QUERY_PREFIX = os.getenv('EMBED_QUERY_PREFIX', '')
 EMBED_DOC_PREFIX = os.getenv('EMBED_DOC_PREFIX', '')
-LANCEDB_STORAGE_PATH = os.getenv('LANCEDB_STORAGE_PATH', './lancedb_storage')
+LANCEDB_STORAGE_PATH = os.getenv('LANCEDB_STORAGE_PATH', './lancedb_v2/egemma')
 TABLE_NAME = os.getenv('LANCEDB_TABLE', 'library_resources')
 CHUNK_SIZE = int(os.getenv('CHUNK_SIZE', '512'))
 CHUNK_OVERLAP = int(os.getenv('CHUNK_OVERLAP', '50'))

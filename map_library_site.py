@@ -16,7 +16,7 @@ For a website not on Springshare, write site_map/library_site_map.csv yourself
 instead (see docs/ADAPTING.md).
 
 Each URL is compared with what the kiosk already has (the live index named by
-LANCEDB_STORAGE_PATH in .env, plus urls.csv) and marked new / updated /
+LANCEDB_STORAGE_PATH in .env, plus urls.csv if you keep one) and marked new / updated /
 unchanged; ingested URLs no longer on the site are listed as "not found on site".
 
 This is step 1 of the full refresh (map -> crawl_to_cache.py -> build_index.py);
@@ -59,7 +59,7 @@ def _live_index_path() -> Path:
     new/updated/already-ingested comparison."""
     env = APP_DIR / ".env"
     m = re.search(r"^LANCEDB_STORAGE_PATH=(.+)$", env.read_text(), re.M) if env.exists() else None
-    return (APP_DIR / m.group(1).strip()).resolve() if m else APP_DIR / "lancedb_storage"
+    return (APP_DIR / (m.group(1).strip() if m else "lancedb_v2/egemma")).resolve()
 
 
 LANCEDB_PATH = _live_index_path()
@@ -328,9 +328,10 @@ def load_existing():
     """
     Collect the URLs the kiosk already has, with when each was last crawled.
 
-    Individual database entries (from ingest_az_databases.py) are returned separately:
-    they are database links, not website pages, so they are not compared here.
-    Reads the live index (LANCEDB_PATH) and urls.csv; if the index can't be
+    Individual database entries (one per database on the A-Z list) are returned
+    separately: they are database links, not website pages, so they are not
+    compared here. Reads the live index (LANCEDB_STORAGE_PATH) and, if present,
+    urls.csv (an optional hand-kept list of extra URLs); if the index can't be
     read, only urls.csv is used.
 
     Returns:
@@ -347,7 +348,7 @@ def load_existing():
             if not isinstance(meta, dict) or not meta.get("url"):
                 continue
             u = canon(meta["url"])
-            # Database links: entries from ingest_az_databases.py, plus database short links
+            # Database links: one entry per A-Z database, plus database short links
             # (<guides host>/<code>) that an earlier ingest stored as plain web pages.
             # Real guide pages carry "Research Guides" in their title.
             p = urlparse(u)
@@ -457,10 +458,10 @@ def crawl_site(http, add, rows):
     for i, gurl in enumerate(by_guide.values(), 1):
         crawl_guide(http, gurl, add, i, len(by_guide))
 
-    # ---- 3. A-Z database list (detail handled by ingest_az_databases.py) --
+    # ---- 3. A-Z database list (crawl_to_cache.py reads one entry per database) --
     add(f"https://{GUIDES_HOST}/az/databases", title="A-Z Databases list", source="Database list",
         guide="", tags="databases", content_focus="Databases & eResources", last_updated="",
-        note="Per-database entries come from ingest_az_databases.py")
+        note="crawl_to_cache.py makes one entry per database from this page")
 
     # ---- 4. LibAnswers FAQs ----------------------------------------------
     r = http.get(f"https://{FAQ_HOST}/sitemap.xml")
@@ -606,7 +607,7 @@ def compare_and_write(rows):
         counts[row["status"]] = counts.get(row["status"], 0) + 1
     log(f"Wrote {len(rows)} URLs to {out}")
     log(f"Status: {counts}; kiosk pages not on site: {len(missing)} "
-        f"(plus {len(db_entries)} database entries/links, refreshed by ingest_az_databases.py)")
+        f"(plus {len(db_entries)} database entries/links from the A-Z list)")
 
 
 def main():

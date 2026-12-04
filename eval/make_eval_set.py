@@ -14,6 +14,7 @@ Usage:
 
 import csv
 import json
+import os
 import random
 import sys
 from pathlib import Path
@@ -50,9 +51,10 @@ def main():
     used = {canon(g) for h in hand for g in h["gold"]}
 
     site = {canon(r["url"]) for r in csv.DictReader(open(APP_DIR / "site_map" / "library_site_map.csv"))}
-    # Sample from the OLD (Feb 2026) index on purpose: only pages present in both it
-    # and the current site, so old and new indexes could be compared fairly
-    t = lancedb.connect(str(APP_DIR / "lancedb_storage")).open_table("library_resources")
+    # Sample pages from the live index (LANCEDB_STORAGE_PATH in .env) that are also
+    # on the current site map, so every question has a page that can still be found
+    index_path = APP_DIR / os.getenv("LANCEDB_STORAGE_PATH", "./lancedb_v2/egemma")
+    t = lancedb.connect(str(index_path)).open_table("library_resources")
     df = t.to_arrow().select(["text", "metadata"]).to_pandas()
     pages = {}
     for text, m in zip(df["text"], df["metadata"]):
